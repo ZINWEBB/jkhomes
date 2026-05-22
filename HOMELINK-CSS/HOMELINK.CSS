@@ -9,6 +9,7 @@ body {
       background: #f7f9fc;
       line-height: 1.7;
       margin: 2px ;
+      font-weight: bolder;
       
     }
 
@@ -18,7 +19,7 @@ body {
 
     .indexpage{
      padding: 10px 0; ;
-      width: 100vh;
+      width: 100vw;
     }
     header {
       background: rgba(255, 255, 255, 0.95);
@@ -38,7 +39,7 @@ body {
       padding: 1rem 2rem;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: space-around;
       border: 2px solid #063572;
     }
 
@@ -46,7 +47,7 @@ body {
       display: flex;
       align-items: center;
       font-weight: bold;
-      font-size: 1.5rem;
+      font-size: 2.5rem;
       color: #00a86b;
     }
 
@@ -54,16 +55,13 @@ body {
       color: #333;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
+   
 
     .nav-links a {
       text-decoration: none;
+      font-size: 1rem;
       color: #333;
-      font-weight: 500;
+      font-weight: 700;
       transition: color 0.5s, background-color 0.5s;
     }
 
@@ -108,16 +106,15 @@ body {
 
     
         /* Hero */
+        
         .hero-sectionn{
-          padding: 0px ;
-          display: grid;
-          grid-template-columns: 2fr 0.5fr;
-          margin-top:10%;
-          border: rgb(0, 110, 255) solid 2px;
-          height: 50vh;
+          display: flex;
+          
         }
+      
         .hero {
             display: flex;
+            flex: 2;
             align-items: center;
             color: white;
             position: relative;
@@ -133,7 +130,7 @@ body {
         border: #ff000d 2px solid;
         gap: 18px;
         max-width: 380px;
-        width: 100%;
+        width: 10%;
         margin-left: auto;
         margin-right: auto;
       }
@@ -141,7 +138,7 @@ body {
           display: flex;
           flex-direction: column;
           gap: 14px;
-          border: #007bff 2px solid;
+          border: #007bff 2px solid;flex: 200px;
         }
 
         .service-hero-card {
@@ -559,7 +556,7 @@ li a{
   grid-template-columns: 1fr 1fr;
   gap: 30px;
 }
-@media screen and (max-width: 680px) {
+@media  (max-width: 680px) {
   .feature-grid-container{
     grid-template-columns: 1fr;
   }
@@ -2667,10 +2664,6 @@ h5{
             transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .contact-agent{
-
-        }
-
         .agent-card:hover .agent-image {
             transform: scale(1.08);
         }
@@ -2804,13 +2797,197 @@ h5{
       text-align: center;
     }
 
-    @media (max-width: 768px) {
+    .services-grid-wrapper {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+      gap: 1.25rem !important;
+      margin: 1.5rem;
+      padding: 1rem;
+    }
+
+    .service-boxes {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .service-card {
+      width: 100%;
+      min-height: 100%;
+    }
+
+    .search-bar {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .search-input,
+    .search-type,
+    .search-location,
+    .search-btn {
+      min-width: 0;
+    }
+
+    .search-input,
+    .search-type,
+    .search-location {
+      flex: 1 1 220px;
+      width: 100%;
+    }
+
+    .search-btn {
+      width: auto;
+      flex: 0 1 auto;
+    }
+
+    nav {
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      margin: 0;
+    }
+
+   
+
+    .service-hero-card {
+      padding: 1.25rem;
+    }
+
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-card {
+      padding: 1.25rem;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-image {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      background: #e8efff;
+      border-radius: 16px;
+    }
+
+    .contact-detail span {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .email-us {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    }
+
+    .email-us form input,
+    .email-us form textarea {
+      width: 100%;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      font-size: 1rem;
+    }
+
+    .sendbtn {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background: #1e2081;
+      color: white;
+      font-size: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .sendbtn:hover {
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-sectionn {
+        margin-top: 8rem;
+      }
       .hero h1 {
-        font-size: 2.5rem;
-      } 
-      .nav-links {
-        display: none;
+        font-size: 3.4rem;
       }
     }
- 
+
+    @media (max-width: 768px) {
+      .hero-sectionn {
+        padding-top: 2rem;
+      }
+      nav {
+        justify-content: space-between;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .service-hero-list {
+        grid-template-columns: 1fr;
+      }
+      .service-boxes {
+        margin: 0.5rem;
+      }
+      .agents-container {
+        padding: 1rem;
+      }
+      .contact-info,
+      .contact-details {
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-links {
+        gap: 0.6rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .search-bar {
+        padding: 0.75rem;
+      }
+    }
+
    
