@@ -103,7 +103,7 @@ function renderproperties(properties) {
                         </div>
                         <h5>
                             <div class="location-div">
-                                <img class="location-feature" src="images/location.png" alt="">
+                                <img class="location-feature" src="../images/locationpin.png" alt="">
                             </div>
                             <div class="location-area locations-area" >${houses.location}</div> 
                         </h5>
@@ -120,7 +120,7 @@ function renderproperties(properties) {
             <div class="feature-grid-container">
                 <div class="feature-box" data-property-id="${houses.id}">
                     <div class="feature-image-div">
-                        <video width="100%" autoplay controls poster="images/house3.jpg" loop styles"position"" src="${houses.image}" alt="${houses.venue}" class="feature-image">
+                        <video width="100%" autoplay controls poster="../images/house3.jpg" loop styles"position"" src="${houses.image}" alt="${houses.venue}" class="feature-image">
                         <button class="feature-price">
                             ₦${houses.totalFee.toLocaleString()}
                         </button>
@@ -137,7 +137,7 @@ function renderproperties(properties) {
                         </div>
                         <h5>
                             <div class="location-div">
-                                <img class="location-feature" src="images/location.png" alt="">
+                                <img class="location-feature" src="../images/locationpin.png" alt="">
                             </div>
                             <div class="location-area">${houses.location}</div> 
                         </h5>

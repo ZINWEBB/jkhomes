@@ -11,7 +11,6 @@
 <body>
 
   
-   
   <main class="properties-page">
     
 
@@ -19,20 +18,22 @@
       <div class="search-card">
         <div class="search-input">
           <span class="search-icon">🔍</span>
-          <input type="text" class="searchbox" placeholder="Search by location, price, or type">
+          <input type="text" id="searchbox" class="searchbox" placeholder="Search by title, location, or price">
         </div>
-         <select class="search-select">
-            <option>Select Location</option>
-            <option>All location</option>
-            <option>Plateau</option>
-            <option>Abuja</option>
-          </select>
-        <select class="filter-select">
-          <option>All property types</option>
-          <option>Rent</option>
-          <option>Sale</option>
+
+        <select id="location-select" class="search-select">
+          <option value="All locations">All locations</option>
+          <option value="Plateau">Plateau</option>
+          <option value="Abuja">Abuja</option>
         </select>
-        
+
+        <select id="type-select" class="filter-select">
+          <option value="All property types">All property types</option>
+          <option value="Rent">Rent</option>
+          <option value="Sale">Sale</option>
+        </select>
+
+        <button class="search-btn" type="button">Search</button>
       </div>
       <p class="property-summary">Discover our latest homes with crisp images, modern interiors, and trusted property details.</p>
     </section>
@@ -60,7 +61,7 @@
     </section>
   </main>
 
-  <script type="module" src="../HOMELINK-JS/listing.js"></script>
+  <script type="module" src="../HOMELINK-JS/search.js"></script>
 </body>
 
 </html>

@@ -1,15 +1,106 @@
+import { houselisting } from "./MADEHOME.JS"
+
 // Get house data from localStorage
 let selectedHouse = JSON.parse(localStorage.getItem('selectedHouse'))
 
 // If no data, show default message
 if (!selectedHouse) {
     console.log('No house selected')
-} else {
-    // Update image
-    let imageDetail = document.querySelector('.image-detail')
-    if (imageDetail) {
-        imageDetail.src = selectedHouse.image
+}
+ else {
+    // Update image gallery
+    const sliderViewer = document.querySelector('.slide-viewer')
+    const sliderDots = document.querySelector('.slider-dots')
+    const prevArrow = document.querySelector('.slider-prev')
+    const nextArrow = document.querySelector('.slider-next')
+
+    const galleryItems = Array.isArray(selectedHouse.gallery)
+        ? selectedHouse.gallery.filter(item => item)
+        : []
+
+    const mediaItems = []
+    if (selectedHouse.image) {
+        mediaItems.push(selectedHouse.image)
     }
+
+    galleryItems.forEach(item => {
+        if (!item) return
+        if (String(item).trim() === String(selectedHouse.image).trim()) return
+        mediaItems.push(item)
+    })
+
+    if (!mediaItems.length && selectedHouse.image) {
+        mediaItems.push(selectedHouse.image)
+    }
+
+    let currentMediaIndex = 0
+
+    const renderSlide = (index) => {
+        if (!sliderViewer) return
+        const item = mediaItems[index]
+        if (!item) {
+            sliderViewer.innerHTML = '<div class="slide-empty">No media available</div>'
+            return
+        }
+
+        const value = typeof item === 'string' ? item : item.src || item.url || ''
+        const isVideo = /\.(mp4|webm|ogg)$/i.test(value)
+
+        sliderViewer.innerHTML = isVideo
+            ? `<video class="slide-media" src="${value}" controls playsinline muted loop></video>`
+            : `<img class="slide-media" src="${value}" alt="Property media" loading="lazy">`
+
+        renderDots()
+    }
+
+    const renderDots = () => {
+        if (!sliderDots) return
+        sliderDots.innerHTML = mediaItems.map((_, dotIndex) => `
+            <button class="slider-dot ${dotIndex === currentMediaIndex ? 'active' : ''}" aria-label="Slide ${dotIndex + 1}" data-index="${dotIndex}"></button>
+        `).join('')
+    }
+
+    const updateControls = () => {
+        if (!prevArrow || !nextArrow) return
+        const visible = mediaItems.length > 1
+        prevArrow.style.display = visible ? 'grid' : 'none'
+        nextArrow.style.display = visible ? 'grid' : 'none'
+    }
+
+    const goToSlide = (index) => {
+        if (!mediaItems.length) return
+        currentMediaIndex = (index + mediaItems.length) % mediaItems.length
+        renderSlide(currentMediaIndex)
+        updateControls()
+    }
+
+    goToSlide(0)
+
+    prevArrow?.addEventListener('click', () => goToSlide(currentMediaIndex - 1))
+    nextArrow?.addEventListener('click', () => goToSlide(currentMediaIndex + 1))
+    sliderDots?.addEventListener('click', (event) => {
+        const dot = event.target.closest('.slider-dot')
+        if (!dot) return
+        goToSlide(Number(dot.dataset.index))
+    })
+
+    let startX = null
+    sliderViewer?.addEventListener('pointerdown', (event) => {
+        startX = event.clientX
+        sliderViewer.setPointerCapture(event.pointerId)
+    })
+
+    sliderViewer?.addEventListener('pointerup', (event) => {
+        if (startX === null) return
+        const diff = event.clientX - startX
+        if (diff > 50) goToSlide(currentMediaIndex - 1)
+        else if (diff < -50) goToSlide(currentMediaIndex + 1)
+        startX = null
+    })
+
+    sliderViewer?.addEventListener('pointercancel', () => {
+        startX = null
+    })
 
     // Update property title and location
     let propertyTitle = document.querySelector('.property-title')
@@ -49,40 +140,111 @@ if (!selectedHouse) {
         metaBath.textContent = selectedHouse.bathspace || 'N/A'
     }
 
-    let metaInspection = document.querySelector('.inspection-fee')
-    if (metaInspection) {
-        metaInspection.textContent = '₦'+ (selectedHouse.inspection || 4000).toLocaleString()
-    }
+   
+    // Update fees: only show rows for fees present on the selected house object
+    const setFeeRow = (selector, value) => {
+        const feeEl = document.querySelector(selector);
+        if (!feeEl) return;
+        const row = feeEl.closest('.fee-row');
 
-    
-    let metaCaution = document.querySelector('.caution-fee')
-    if (metaInspection) {
-        metaCaution.textContent = '₦'+ (selectedHouse.inspection || 4000).toLocaleString()
-    }
+        if (value == null || value === '') {
+            if (row) row.style.display = 'none';
+            return;
+        }
 
-     let metaDocumentation = document.querySelector('.documentation-fee')
-    if (metaInspection) {
-        metaDocumentation.textContent = '₦'+ (selectedHouse.inspection || 4000).toLocaleString()
-    }
-    // Update fees
-    let basicFee = document.querySelector('.basic-fee')
-    if (basicFee) {
-        basicFee.textContent = '₦'+ (selectedHouse.basicFee ? selectedHouse.basicFee.toLocaleString() : '124,500')
-    }
+        if (row) row.style.display = '';
+        feeEl.textContent = typeof value === 'number'
+            ? '₦' + value.toLocaleString()
+            : String(value).trim().startsWith('₦')
+                ? String(value).trim()
+                : '₦' + String(value).trim();
+    };
 
-    let agentFee = document.querySelector('.agent-fee')
-    if (agentFee) {
-          agentFee.textContent = '₦'+ (selectedHouse.basicFee/10).toLocaleString()
-    }
-      
-    }
+    const numericValue = (value) => {
+        if (value == null || value === '') return null;
+        return typeof value === 'number'
+            ? value
+            : Number(String(value).replace(/[^0-9.-]/g, '')) || null;
+    };
 
-    let totalFee = document.querySelector('.total-fee')
+    setFeeRow('.basic-fee', selectedHouse.basicFee);
+    setFeeRow('.agent-fee', selectedHouse.agentFee ?? (selectedHouse.basicFee ? selectedHouse.basicFee / 10 : null));
+    setFeeRow('.caution-fee', selectedHouse.cautionFee);
+    setFeeRow('.documentation-fee', selectedHouse.documentaton);
+    setFeeRow('.inspection-fee', selectedHouse.inspection);
+
+    const totalFee = document.querySelector('.total-fee');
     if (totalFee) {
-        totalFee.textContent ='₦'+ (selectedHouse.basicFee+(selectedHouse.basicFee/10)).toLocaleString()
+        const totalValue = selectedHouse.totalFee != null
+            ? selectedHouse.totalFee
+            : [
+                numericValue(selectedHouse.basicFee),
+                numericValue(selectedHouse.agentFee) ?? (selectedHouse.basicFee ? selectedHouse.basicFee / 10 : 0),
+                numericValue(selectedHouse.inspection)
+            ].reduce((sum, amount) => sum + (amount || 0), 0);
+
+        totalFee.textContent = typeof totalValue === 'number'
+            ? '₦' + totalValue.toLocaleString()
+            : '₦' + String(totalValue).trim();
     }
 
+    const getBookingOverlay = () => document.querySelector('.booking-modal-overlay')
+    const removeBookingOverlay = () => {
+        const overlay = getBookingOverlay()
+        if (overlay) overlay.remove()
+    }
 
+    const showBookingOverlay = ({ title, message, variant }) => {
+        let overlay = getBookingOverlay()
+        if (!overlay) {
+            overlay = document.createElement('div')
+            overlay.className = 'booking-modal-overlay'
+            document.body.appendChild(overlay)
+        }
+
+        const iconHtml = variant === 'progress'
+            ? '<div class="booking-spinner"></div>'
+            : variant === 'success'
+                ? `
+                    <svg class="booking-checkmark" viewBox="0 0 70 70">
+                        <circle cx="35" cy="35" r="30" fill="none" />
+                        <path d="M22 36 L30 44 L48 26" fill="none" />
+                    </svg>
+                `
+                : '<div class="booking-error-badge">!</div>'
+
+        overlay.innerHTML = `
+            <div class="booking-modal-card ${variant}">
+                ${iconHtml}
+                <h3>${title}</h3>
+                <p>${message}</p>
+            </div>
+        `
+    }
+
+    const showBookingProgress = () => {
+        showBookingOverlay({
+            title: 'Booking in progress',
+            message: 'Please wait while we confirm your reservation.',
+            variant: 'progress'
+        })
+    }
+
+    const showBookingSuccess = () => {
+        showBookingOverlay({
+            title: 'Booking confirmed',
+            message: 'Your home has been successfully reserved.',
+            variant: 'success'
+        })
+    }
+
+    const showBookingError = (message) => {
+        showBookingOverlay({
+            title: 'Booking failed',
+            message: message || 'Please try again or contact support.',
+            variant: 'error'
+        })
+    }
 
 // Booking functionality
 document.addEventListener('DOMContentLoaded', function() {
@@ -108,7 +270,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
-            // Prepare booking data
+            // Prepare booking data - include all fees even if null
+            const basicFee = selectedHouse.basicFee ?? null;
+            const agentFee = basicFee ? basicFee / 10 : null;
+            const cautionFee = selectedHouse.cautionFee ?? null;
+            const documentationFee = selectedHouse.documentaton ?? null;
+            const inspectionFee = selectedHouse.inspection ?? null;
+            
+            // Calculate total only from non-null fees
+            const totalFee = [basicFee, agentFee, cautionFee, documentationFee, inspectionFee]
+                .reduce((sum, fee) => sum + (fee || 0), 0);
+            
             const bookingData = {
                 timestamp: new Date().toISOString(),
                 customerName: customerName,
@@ -121,10 +293,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 bathrooms: selectedHouse.bathspace,
                 compoundSpace: selectedHouse.compoundspace,
                 location: selectedHouse.location,
-                basicFee: selectedHouse.basicFee,
-                agentFee: selectedHouse.basicFee / 10,
-                inspectionFee: selectedHouse.inspection || 4000,
-                totalFee: selectedHouse.basicFee + (selectedHouse.basicFee / 10) + (selectedHouse.inspection || 4000),
+                basicFee: basicFee,
+                agentFee: agentFee,
+                documentationFee: documentationFee,
+                cautionFee: cautionFee,
+                inspectionFee: inspectionFee,
+                totalFee: totalFee,
                 
             };
 
@@ -151,6 +325,8 @@ function submitToGoogleSheets(data) {
         formData.append(key, data[key] != null ? data[key] : '');
     });
 
+    showBookingProgress()
+
     fetch(scriptURL, {
         method: 'POST',
         body: formData
@@ -162,24 +338,21 @@ function submitToGoogleSheets(data) {
     })
     .then(result => {
         console.log('Success response:', result);
-        alert('Booking submitted successfully! We will contact you soon.');
-        
-        
+        showBookingSuccess()
 
-        // Clear inputs
         const PhoneInput = document.getElementById('customer-phone');
         const nameInput = document.getElementById('customer-name');
         const emailInput = document.getElementById('customer-email');
         if (nameInput) nameInput.value = '';
         if (emailInput) emailInput.value = '';
         if (PhoneInput) PhoneInput.value = '';
+
+        setTimeout(removeBookingOverlay, 2200)
     })
     .catch(error => {
         console.error('Submission error:', error);
-       
-        alert('Error submitting booking. Please try again or contact us directly.');
-        let detailpage=document.querySelector('.detail-page')
-        detailpage.innerHTML+='congratulations'
+        showBookingError('Error submitting booking. Please try again.')
+        setTimeout(removeBookingOverlay, 2400)
     })
     .finally(() => {
         if (bookingButton) {
@@ -188,4 +361,4 @@ function submitToGoogleSheets(data) {
         }
     });
 }
-
+}

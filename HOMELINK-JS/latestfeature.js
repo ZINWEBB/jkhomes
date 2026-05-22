@@ -29,7 +29,7 @@ getHomepageRentList().forEach((houses, index) => {
            ${houses.venue}
         </h3><div class="property-specs">            <span>3 Beds</span> | <span>2 Baths</span> | <span>Parking</span>        </div><h5>
             <div class="location-div">
-                <img class="location-feature" src="images/location.png" alt=""></div>
+                <img class="location-feature" src="../images/locationpin.png" alt=""></div>
             <div class="location-area">${houses.location}</div> 
         </h5>
         <button class="book-now-btn">Book Now</button>
@@ -76,7 +76,7 @@ getHomepageSaleList().forEach((houses, index) => {
            ${houses.venue}
         </h3><div class="property-specs">            <span>3 Beds</span> | <span>2 Baths</span> | <span>Parking</span>        </div><h5>
             <div class="location-div">
-                <img class="location-feature" src="images/location.png" alt=""></div>
+                <img class="location-feature" src="../images/locationpin.png" alt=""></div>
             <div class="location-area">${houses.location}</div> 
         </h5>
         <button class="book-now-btn">Book Now</button>
