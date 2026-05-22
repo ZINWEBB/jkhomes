@@ -39,7 +39,7 @@ body {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border: 1px solid #063572;
+      border: 2px solid #063572;
     }
 
     .logo {
