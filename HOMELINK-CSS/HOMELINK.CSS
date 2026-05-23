@@ -10,6 +10,7 @@ body {
       line-height: 1.7;
       margin: 2px ;
       font-weight: bolder;
+      font-size: 1rem;
       
     }
 
@@ -19,7 +20,7 @@ body {
 
     .indexpage{
      padding: 10px 0; ;
-      width: 100vw;
+      background: #a7aaad;
     }
     header {
       background: rgba(255, 255, 255, 0.95);
@@ -109,6 +110,7 @@ body {
         
         .hero-sectionn{
           display: flex;
+          padding: 10px auto;
           
         }
       
@@ -1782,7 +1784,7 @@ h5{
     margin: 0 auto;
     padding: 0 20px;
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-rows: 1.05fr 0.95fr;
     gap: 40px;
     align-items: start;
   }
@@ -2258,7 +2260,6 @@ h5{
         @media screen and (max-width: 500px) {
   .hero {
     height: 60vh;
-    padding: 2rem 1rem;
   }
 
   .hero-content {
@@ -2941,9 +2942,9 @@ h5{
       transform: translateY(-1px);
     }
 
-    @media (max-width: 1024px) {
+    @media (min-width: 1024px) {
       .hero-sectionn {
-        margin-top: 8rem;
+        padding: 10px 100px;
       }
       .hero h1 {
         font-size: 3.4rem;
@@ -2952,7 +2953,7 @@ h5{
 
     @media (max-width: 768px) {
       .hero-sectionn {
-        padding-top: 2rem;
+        padding-top: 1rem;
       }
       nav {
         justify-content: space-between;

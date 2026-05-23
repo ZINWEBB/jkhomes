@@ -1,13 +1,13 @@
 // Add your own high-quality images here (replace these URLs)
 const images = [  
-  "../images/house4.jpg",
-  "../images/INTERIOR10.jpg",  
-  "../images/interior2.jpg",
-  "../images/interior7.jpg",
-  "../images/interior5.jpg", 
-  "../images/interior7.jpg",  
-  "../images/interior8.jpg",  
-  "../images/interior9.jpg" 
+  "./images/house4.jpg",
+  "./images/INTERIOR10.jpg",  
+  "./images/interior2.jpg",
+  "./images/interior7.jpg",
+  "./images/interior5.jpg", 
+  "./images/interior7.jpg",  
+  "./images/interior8.jpg",  
+  "./images/interior9.jpg" 
 
 ];
 
