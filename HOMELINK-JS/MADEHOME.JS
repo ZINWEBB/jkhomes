@@ -19,27 +19,7 @@ export let houselisting=[
         location:'RINGROAD- JOS<BR > <span class=state>PLATEAU</span>',
         inspection:4000,
     },
-    {
-        id:'2XC7Z',
-        venue:'1 BEDROOM FLAT ',
-        description:
-        'FURNSIHED ROOM WITH SOLAR INVERTER INSTALLATION IN ALL AXIS OF THE COMPOUND',
-        basicFee:145600,
-         image:`./images/interior2.jpg`,
-        agentFee:`16000 (10%)`,
-        gallery: [`./images/interior5.jpg`,`./images/interior6.jpg`,
-             `./images/interior7.png`],
-        totalFee:145000,
-         servicetype:'sale',
-        bedspace:'3 beds',
-         bathspace:'6 baths',
-         compoundspace:`wifi`,
-        location:'ODUS-JOS <BR ><span class=state>PLATEAU</span>',
-        inspection:7000
-
-
-
-    },{
+   ,{
         id:'76TR4',
         venue:`1 BEDROOM FLAT`,
         description:
