@@ -105,7 +105,8 @@ function renderproperties(properties) {
                             <div class="location-div">
                                 <img class="location-feature" src="../images/locationpin.png" alt="">
                             </div>
-                            <div class="location-area locations-area" >${houses.location}</div> 
+                            <div class="location-area locations-area" >${houses.location}</div>
+                             
                         </h5>
                         <button class="book-now-btn" data-index="${index}">Book Now</button>
                     </div>
