@@ -1,1 +1,36 @@
-add
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Listings</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .listing { border: 1px solid #ddd; padding: 15px; margin: 15px 0; border-radius: 8px; max-width: 350px; }
+    img { width: 100%; height: auto; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Listings</h1>
+  <div id="listings"></div>
+
+  <script>
+    async function loadListings() {
+      const res = await fetch('/.netlify/functions/get-sheet');
+      const listings = await res.json();
+
+      const container = document.getElementById('listings');
+      container.innerHTML = listings.map(item => `
+        <div class="listing">
+          <img src="${item.image_urls}" alt="${item.title}">
+          <h3>${item.title}</h3>
+          <p><strong>₦${Number(item.price).toLocaleString()}</strong></p>
+          <small>${new Date(item.date).toLocaleDateString()}</small>
+        </div>
+      `).join('');
+    }
+
+    loadListings();
+  </script>
+</body>
+</html>
