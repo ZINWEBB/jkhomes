@@ -84,12 +84,12 @@
                             <div class="feature-details">
                                 <h3 class="rooms">${house.venue}</h3>
                                 <div class="property-specs">
-                                    <span>${house.bedspace || 'N/A'}</span> | 
-                                    <span>${house.bathspace || 'N/A'}</span> | 
-                                    <span>${house.compoundspace || 'N/A'}</span>
+                                    <span>🛏 ${house.bedspace || 'N/A'}</span> | 
+                                    <span>🚿 ${house.bathspace || 'N/A'}</span> | 
+                                    <span>🏡 ${house.compoundspace || 'N/A'}</span>
                                 </div>
                                 <h5 class="location-row">${house.location || ''}</h5>
-                                <button class="book-now-btn" data-index="${index}">Book Now</button>
+                                <button class="book-now-btn" data-index="${index}">View Details</button>
                             </div>
                         </div>
                     </div>`;

@@ -82,6 +82,84 @@
             gap: 16px;
         }
 
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 20px;
+                position: relative;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 80px;
+                left: 20px;
+                width: 230px;
+                background: rgba(255, 255, 255, 0.98);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 12px 0;
+                border-radius: 16px;
+                border: 1px solid rgba(0, 0, 0, 0.08);
+                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+                transform: translateY(-110%);
+                transition: transform 0.3s ease, opacity 0.3s ease;
+                visibility: hidden;
+                opacity: 0;
+                overflow: hidden;
+                z-index: 1000;
+            }
+
+            .nav-menu.active {
+                transform: translateY(0);
+                visibility: visible;
+                opacity: 1;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                text-align: left;
+                margin: 0;
+            }
+
+            .nav-menu a {
+                display: block;
+                padding: 14px 18px;
+                color: #333;
+                font-size: 0.98rem;
+            }
+
+            .nav-menu a:not(:last-child) {
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .nav-right {
+                gap: 8px;
+            }
+
+            .icon-btn {
+                width: 36px;
+                height: 36px;
+            }
+        }
+
+        .nav-toggle {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #1a1a1a;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .nav-toggle.open {
+            color: #2910b9;
+        }
+
         .icon-btn {
             width: 40px;
             height: 40px;
@@ -266,10 +344,6 @@
         }
 
         @media (max-width: 768px) {
-            .nav-menu {
-                display: none;
-            }
-            
             .hero-content h1 {
                 font-size: 42px;
             }
@@ -304,6 +378,8 @@
                 <div class="logo-icon">🏠</div>
                 <span>HomiEst</span>
             </a>
+
+            <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
 
             <ul class="nav-menu">
                 <li><a href="#">Home</a></li>
@@ -1049,6 +1125,11 @@
     const searchPrice = document.querySelector('.search-price');
     const searchBtn = document.querySelector('.search-btn');
 
+    // Pagination variables
+    let allFilteredProperties = [];
+    let currentPage = 1;
+    const itemsPerPage = 10;
+
     let houselisting = [];
 
     const textValue = (value) =>
@@ -1097,8 +1178,7 @@
 
     function renderFeaturedProperties(properties) {
       if (!featuredContainer) return;
-      featuredContainer.innerHTML = '';
-
+      
       if (!properties || properties.length === 0) {
         featuredContainer.innerHTML = '<p style="color:#475569; padding: 30px 0;">No featured properties available yet.</p>';
         return;
@@ -1111,15 +1191,14 @@
               <div class="feature-image-div">
                 ${isVideoUrl(house.image)
                   ? `<video width="100%" autoplay muted loop class="feature-image" playsinline><source src="${house.image}" type="${videoMimeType(house.image)}"></video>`
-                  : `<img src="${house.image || 'https://via.placeholder.com/400x300?text=Property'}" alt="${house.title}" class="feature-image">`
+                  : `<img src="${house.image || 'https://via.placeholder.com/400x300?text=Property'}" alt="${house.title}" class="feature-image" loading="lazy">`
                 }
                 <button class="feature-price">${house.price}</button>
                 <button class="service-type">${house.servicetype}</button>
               </div>
               <div class="feature-details">
                 <h3 class="rooms">${house.title}</h3>
-                <div class="property-specs"><span>${house.bedspace}</span> | <span>${house.bathspace}</span> | <span>${house.compoundspace}</span></div>
-                <p class="property-description">${house.description ? house.description.substring(0, 110) + (house.description.length > 110 ? '...' : '') : ''}</p>
+                <div class="property-specs"><span>🛏 ${house.bedspace}</span> | <span>🚿 ${house.bathspace}</span> | <span>🏡 ${house.compoundspace}</span></div>
                 <h5>
                   <div class="location-div">
                     <img class="location-feature" src="./images/locationpin.png" alt="Location">
@@ -1129,11 +1208,79 @@
                     <div class="location-area locations-area">${house.state}</div>
                   </div>
                 </h5>
-                <button class="book-now-btn" data-id="${house.id}">Book Now</button>
+                <button class="book-now-btn" data-id="${house.id}">View Details</button>
               </div>
             </div>
           </div>`;
       });
+    }
+
+    // Render paginated search results
+    function renderPaginatedResults() {
+      if (!featuredContainer) return;
+
+      if (allFilteredProperties.length === 0) {
+        featuredContainer.innerHTML = '<p style="color:#475569; padding: 30px 0;">No properties found matching your search.</p>';
+        return;
+      }
+
+      const start = (currentPage - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      const pageProperties = allFilteredProperties.slice(start, end);
+
+      if (currentPage === 1) {
+        featuredContainer.innerHTML = '';
+      }
+
+      pageProperties.forEach((house) => {
+        featuredContainer.innerHTML += `
+          <div class="feature-grid-container">
+            <div class="feature-box" data-property-id="${house.id}">
+              <div class="feature-image-div">
+                ${isVideoUrl(house.image)
+                  ? `<video width="100%" autoplay muted loop class="feature-image" playsinline><source src="${house.image}" type="${videoMimeType(house.image)}"></video>`
+                  : `<img src="${house.image || 'https://via.placeholder.com/400x300?text=Property'}" alt="${house.title}" class="feature-image" loading="lazy">`
+                }
+                <button class="feature-price">${house.price}</button>
+                <button class="service-type">${house.servicetype}</button>
+              </div>
+              <div class="feature-details">
+                <h3 class="rooms">${house.title}</h3>
+                <div class="property-specs"><span>🛏 ${house.bedspace}</span> | <span>🚿 ${house.bathspace}</span> | <span>🏡 ${house.compoundspace}</span></div>
+                <h5>
+                  <div class="location-div">
+                    <img class="location-feature" src="./images/locationpin.png" alt="Location">
+                  </div>
+                  <div>
+                    <div class="location-area locations-area">${house.locationArea}</div>
+                    <div class="location-area locations-area">${house.state}</div>
+                  </div>
+                </h5>
+                <button class="book-now-btn" data-id="${house.id}">View Details</button>
+              </div>
+            </div>
+          </div>`;
+      });
+
+      // Add "Load More" button if there are more pages
+      if (end < allFilteredProperties.length) {
+        const loadMoreContainer = document.createElement('div');
+        loadMoreContainer.style.cssText = 'grid-column: 1/-1; text-align: center; padding: 40px 20px;';
+        loadMoreContainer.innerHTML = `
+          <button id="load-more-btn" style="padding: 12px 32px; background-color: #10b981; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 0.3s;">
+            Load More
+          </button>`;
+        
+        const parentGrid = document.querySelector('.search-results-grid') || featuredContainer.parentElement;
+        if (parentGrid && !document.getElementById('load-more-btn')) {
+          parentGrid.appendChild(loadMoreContainer);
+        }
+
+        document.getElementById('load-more-btn')?.addEventListener('click', () => {
+          currentPage++;
+          renderPaginatedResults();
+        });
+      }
     }
 
     function loadFeaturedProperties() {
@@ -1154,62 +1301,70 @@
     }
 
     function performSearch() {
-        const query = textValue(searchInput?.value);
-        const type = searchType?.value || '';
-        const location = searchLocation?.value || '';
-        const priceRange = searchPrice?.value || '';
-        const featuresection=document.querySelector('.all-features-properties')
+        // Load ALL properties from Firebase (not limited)
+        db.collection('listings')
+          .orderBy('createdAt', 'desc')
+          .get()
+          .then((snapshot) => {
+            const allProperties = snapshot.docs.map(normalizeListing);
+            
+            const query = textValue(searchInput?.value);
+            const type = searchType?.value || '';
+            const location = searchLocation?.value || '';
+            const priceRange = searchPrice?.value || '';
 
-        const filtered = houselisting.filter(house => {
-            const title = textValue(house.title);
-            const description = textValue(house.description || '');
-            const locationArea = textValue(house.locationArea || '');
-            const state = textValue(house.state || '');
-            const serviceTypeValue = textValue(house.servicetype || '');
-            const priceValue = Number(house.priceValue || 0);
+            allFilteredProperties = allProperties.filter(house => {
+                const title = textValue(house.title);
+                const description = textValue(house.description || '');
+                const locationArea = textValue(house.locationArea || '');
+                const state = textValue(house.state || '');
+                const serviceTypeValue = textValue(house.servicetype || '');
+                const priceValue = Number(house.priceValue || 0);
 
-            const matchesQuery = !query ||
-                title.includes(query) ||
-                description.includes(query) ||
-                locationArea.includes(query) ||
-                state.includes(query) ||
-                serviceTypeValue.includes(query);
+                const matchesQuery = !query ||
+                    title.includes(query) ||
+                    description.includes(query) ||
+                    locationArea.includes(query) ||
+                    state.includes(query) ||
+                    serviceTypeValue.includes(query);
 
-            const matchesType = !type ||
-                type === 'Select Type' ||
-                serviceTypeValue === type.toLowerCase();
+                const matchesType = !type ||
+                    type === 'Select Type' ||
+                    serviceTypeValue === type.toLowerCase();
 
-            const matchesLocation = !location ||
-                location === 'Select Location' ||
-                locationArea.includes(location.toLowerCase()) ||
-                state.includes(location.toLowerCase());
+                const matchesLocation = !location ||
+                    location === 'Select Location' ||
+                    locationArea.includes(location.toLowerCase()) ||
+                    state.includes(location.toLowerCase());
 
-            const matchesPrice = !priceRange ||
-                priceRange === 'Select Price Range' ||
-                (() => {
-                    const { min, max } = parsePriceRange(priceRange);
-                    return priceValue >= min && priceValue <= max;
-                })();
+                const matchesPrice = !priceRange ||
+                    priceRange === 'Select Price Range' ||
+                    (() => {
+                        const { min, max } = parsePriceRange(priceRange);
+                        return priceValue >= min && priceValue <= max;
+                    })();
 
-                featuresection.scrollIntoView({behavior:"smooth"})
+                return matchesQuery && matchesType && matchesLocation && matchesPrice;
+            });
 
+            // Reset pagination and render first page
+            currentPage = 1;
+            renderPaginatedResults();
 
-            return matchesQuery && matchesType && matchesLocation && matchesPrice;
-        });
-
-        renderFeaturedProperties(filtered);
+            // Scroll to featured section ONLY when button is clicked
+            const featuresection = document.querySelector('.all-features-properties');
+            if (featuresection) {
+                featuresection.scrollIntoView({behavior: "smooth"});
+            }
+          })
+          .catch((error) => {
+            console.error('Error searching properties:', error);
+            featuredContainer.innerHTML = '<p style="color:red; padding: 30px 0;">Error searching properties. Please try again.</p>';
+          });
     }
 
+    // Search only triggers on button click
     searchBtn?.addEventListener('click', performSearch);
-    searchInput?.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            performSearch();
-        }
-    });
-    searchType?.addEventListener('change', performSearch);
-    searchLocation?.addEventListener('change', performSearch);
-    searchPrice?.addEventListener('change', performSearch);
 
     document.addEventListener('click', (e) => {
         const btn = e.target.closest('.book-now-btn');
@@ -1243,6 +1398,14 @@
     const revealItems = document.querySelectorAll(
         'section, .service-card, .operation-card, .agent-card, .offering-card, .feature-grid-container, .contact-card, .value-card, .service-hero-card'
     );
+
+    const navToggle = document.querySelector('.nav-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+
+    navToggle?.addEventListener('click', () => {
+        navMenu?.classList.toggle('active');
+        navToggle.classList.toggle('open');
+    });
 
     revealItems.forEach(item => {
         item.classList.add('reveal-on-scroll');

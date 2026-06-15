@@ -74,7 +74,7 @@
                             ${d.title || 'Untitled Listing'}
                         </h3>
                         <div class="property-specs">          
-                            <span>${d.bedSpace || 'N/A'}</span> | <span>${d.bathSpace || 'N/A'}</span> | <span>${d.compoundSpace || 'N/A'}</span>
+                            <span>🛏 ${d.bedSpace || 'N/A'}</span> | <span>🚿 ${d.bathSpace || 'N/A'}</span> | <span>🏡 ${d.compoundSpace || 'N/A'}</span>
                         </div>
                         <h5>
                             <div class="location-div">
@@ -87,7 +87,7 @@
                             </div>
                         </h5>
 
-                        <button class="book-now-btn" data-id="${id}">Book Now</button>
+                        <button class="book-now-btn" data-id="${id}">View Details</button>
                     </div>
                 </div>
             </div>
