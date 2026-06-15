@@ -1,36 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Listings</title>
+  <title>Admin__Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    body { font-family: Arial, sans-serif; }
-    .listing { border: 1px solid #ddd; padding: 15px; margin: 15px 0; border-radius: 8px; max-width: 350px; }
-    img { width: 100%; height: auto; border-radius: 8px; }
+    body { 
+      font-family: system-ui, -apple-system, sans-serif; 
+      max-width: 1000px; 
+      margin: 20px auto; 
+      padding: 20px; 
+      background: #f5f5f5; 
+    }
+    .card { 
+      background: white; 
+      padding: 20px; 
+      margin: 15px 0; 
+      border-radius: 12px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+    }
+    input, textarea, button { 
+      width: 100%; 
+      padding: 12px; 
+      margin: 8px 0; 
+      box-sizing: border-box; 
+      border: 1px solid #ddd; 
+      border-radius: 6px; 
+      font-size: 1rem;
+    }
+    button { 
+      background: #4285f4; 
+      color: white; 
+      border: none; 
+      cursor: pointer; 
+      font-weight: 600; 
+    }
+    button:hover { opacity: 0.9; }
+    .btn-red { background: #ea4335; }
+    .btn-green { background: #34a853; }
+    .btn-grey { background: #5f6368; }
+    .flex { display: flex; gap: 10px; align-items: center; }
+    .flex button { width: auto; flex: 1; }
+    
+    .grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+      gap: 18px; 
+    }
+    .listing { 
+      border: 1px solid #eee; 
+      padding: 12px; 
+      border-radius: 8px; 
+      background: #fafafa;
+    }
+    .listing img { 
+      width: 100%; 
+      height: 160px; 
+      object-fit: cover; 
+      border-radius: 6px; 
+    }
+    .hidden { display: none; }
+    #imagePreview { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    #imagePreview img { 
+      width: 80px; 
+      height: 80px; 
+      object-fit: cover; 
+      border-radius: 6px; 
+    }
+    .listing-actions { display: flex; gap: 8px; margin-top: 10px; }
   </style>
 </head>
 <body>
-  <h1>Listings</h1>
-  <div id="listings"></div>
 
-  <script>
-    async function loadListings() {
-      const res = await fetch('/.netlify/functions/get-sheet');
-      const listings = await res.json();
+  <div id="login" class="card">
+    <h2>Admin Login</h2>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
 
-      const container = document.getElementById('listings');
-      container.innerHTML = listings.map(item => `
-        <div class="listing">
-          <img src="${item.image_urls}" alt="${item.title}">
-          <h3>${item.title}</h3>
-          <p><strong>₦${Number(item.price).toLocaleString()}</strong></p>
-          <small>${new Date(item.date).toLocaleDateString()}</small>
-        </div>
-      `).join('');
-    }
+  <div id="dashboard" class="hidden">
+    <div class="card flex">
+      <h2 style="margin:0; flex:1;">Admin Dashboard</h2>
+      <button onclick="showForm()" class="btn-green" style="width:auto;">+ New Listing</button>
+      <button onclick="logout()" class="btn-red" style="width:auto;">Logout</button>
+    </div>
 
-    loadListings();
-  </script>
+    <!-- Form -->
+    <div id="formCard" class="card hidden">
+      <h3 id="formTitle">Add New Listing</h3>
+      <input type="hidden" id="docId">
+      <input type="text" id="title" placeholder="Title" required>
+      <input type="text" id="basicFee" placeholder="basicfee" required>
+      <input type="text" id="cautionFee" placeholder="cautionfee" required>
+      <input type="text" id="agentFee" placeholder="agentfee" required>
+      <input type="text" id="documetationFee" placeholder="documetationfee" required>
+      <input type="text" id="inspectionFee" placeholder="inspection fee">
+      <input type="text" id="serviceType" placeholder="Service Type" required>
+      <input type="text" id="bedSpace" placeholder="Bed Space" required>
+      <input type="text" id="bathSpace" placeholder="bath space" required>
+      <input type="text" id="compoundSpace" placeholder="Compound Space" required>
+      <input type="text" id="locationArea" placeholder="location-area" required>
+      <input type="text" id="state" placeholder="state" required>
+      
+      <input type="text" id="Totalprice" placeholder="Total Price (auto-calculated)" readonly>
+      <textarea id="desc" placeholder="Description" rows="4"></textarea>
+      
+      <button id="upload_widget" class="btn-grey">Upload Images (Cloudinary)</button>
+      <div id="imagePreview"></div>
+      
+      <div class="flex">
+        <button onclick="saveListing()" class="btn-green">Save Listing</button>
+        <button onclick="hideForm()" class="btn-grey">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Listings -->
+    <div class="card">
+      <h3>All Listings</h3>
+      <div id="listings" class="grid"></div>
+    </div>
+  </div>
+
+  <!-- Firebase & Cloudinary -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://upload-widget.cloudinary.com/global/all.js"></script>
+
+ <script src="admin.js"></script>
 </body>
 </html>

@@ -12,6 +12,7 @@ body {
       margin: 2px ;
       font-weight: bolder;
       font-size: 1rem;
+      padding: 0;
       
       
     }
@@ -19,17 +20,16 @@ body {
 
 
     /*HOMEPAGE*/
-
-    .indexpage{
-     padding: 10px 0; ;
-      background: #a7aaad;
-    }
+.indexpage{padding: 0;}
+    
     header {
       top: 0;
       left: 0;
       background: #ffffff;
       z-index: 1000;
       box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+       padding: 0;
+      
     }
    
 
@@ -108,98 +108,6 @@ body {
     
         /* Hero */
         
-        .hero-sectionn{
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          padding: 10px auto;
-          margin:0px 20px ;
-          padding: 0;
-          height: 100dvh;
-          border: #007bff solid 2px;
-         
-        }
-      
-        .hero {
-            display: flex;
-            flex: 2;
-            align-items: center;
-            color: white;
-            position: relative;
-            overflow: hidden;
-          
-            margin: 0;
-          
-        }
-      .service-hero{
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 18px;
-        background-color: red;
-        max-width: 380px;
-        width: 10%;
-        margin-left: auto;
-        margin-right: auto;
-      }
-        .service-hero-list {
-          display: flex;
-          flex-direction: column;
-          gap: 14px;
-          border: #007bff 2px solid;
-        }
-
-        .service-hero-card {
-          display: flex;
-          align-items: center;
-          flex-direction: column;
-          height: 100%;
-          width: 100%;
-         
-          padding: 18px 18px 18px 16px;
-          background: #ffffff;
-          border-radius: 22px;
-          border: 1px solid rgba(16, 42, 85, 0.08);
-          box-shadow: 0 16px 40px rgba(15, 35, 80, 0.06);
-        }
-
-        .service-hero-icon {
-          width: 100%;  
-          border-radius: 16px;
-          display: grid;
-          place-items: center;
-          background: #e8eeff;
-          color: #1d4db7;
-          font-size: 1.4rem;
-          flex-shrink: 0;
-        }
-
-        .service-hero-card h4 {
-          margin: 0;
-          font-size: 1rem;
-          color: #0f2760;
-          font-weight: 700;
-        }
-
-        .service-hero-card p {
-          margin: 4px 0 0;
-          color: #5a6b89;
-          font-size: 0.95rem;
-          line-height: 1.4;
-        }
-     
-
-        .hero-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            z-index: -1;
-            opacity: 1;
-            transition: opacity 0.8s ease;
-        }
 
         @keyframes zoomInOut {
             0% { transform: scale(1); }
@@ -207,31 +115,7 @@ body {
             100% { transform: scale(1); }
         }
 
-        .hero-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 4rem;
-            z-index: 1;
-            position: relative;
-        }
-
-        .hero h1 {
-            font-size: 4.2rem;
-            line-height: 1.1;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.6rem;
-            font-weight: 300;
-            margin-bottom: 2.5rem;
-            max-width: 600px;
-        }
-
-    
-
-
+       
    
     .service-hero-card img{
       width: 100%;
@@ -245,11 +129,9 @@ body {
 
     /* Search Bar */
     .search-container {
-      background: white;
-      border-radius: 12px;
       padding: 10px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      max-width: 800px;
+     
       margin: 0 auto;
     }
 
@@ -270,7 +152,6 @@ body {
     }
 
     .search-select {
-      padding: 18px 15px;
       border: none;
       background: white;
       font-size: 1rem;
@@ -279,7 +160,6 @@ body {
     }
 
     .search-btn {
-      background: #1e2081;
       color: white;
       border: none;
       padding: 0 40px;
@@ -404,9 +284,8 @@ body {
 
 
 .all-features-properties{
-  margin: 5%;padding: 0;
+  margin: 0%;padding: 0;
 
- border-radius: 20px; border: rgb(0, 0, 0) 1px solid;
 }
 
 /* Search Results Grid */
@@ -554,7 +433,7 @@ li a{
 .feature-grid-rent-container{
   display: grid;
   padding: 0 ;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: 1fr 1fr;
   margin-top: 20px;
   gap: 24px;
 }
@@ -567,6 +446,10 @@ li a{
   .feature-grid-container{
     grid-template-columns: 1fr;
     
+  }
+
+  .feature-grid-rent-container{
+    grid-template-columns: 1fr;
   }
 
   .feature-grid-sale-container{
@@ -680,6 +563,13 @@ section{
 
 .property-specs span{
   margin-right: 8px;
+}
+
+.property-description {
+  margin: 0 0 16px;
+  color: #4b5b72;
+  font-size: 0.94rem;
+  line-height: 1.6;
 }
 
 h5{
@@ -918,7 +808,7 @@ h5{
   outline: none;
 }
 
-.search-location,.search-type,
+.search-location,.search-type,.search-price,
     .filter-select {
       min-width: 200px;
       border-radius: 18px;
@@ -2285,10 +2175,7 @@ h5{
     line-height: 1.2;
   }
 
-  .search-container {
-    max-width: 100% !important;
-    padding: 8px !important;
-  }
+ 
 
   .search-bar {
     flex-direction: column;
@@ -2399,31 +2286,24 @@ h5{
         }
 
         /* Footer */
-        footer {
-            background: var(--navy);
-            color: white;
-            padding: 80px 4rem 30px;
+         footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 80px 0 40px;
         }
-
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
+         footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 80px 0 40px;
+        }
+        .footer-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 60px;
-        }
-
-        .footer-bottom {
-            max-width: 1400px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+            max-width: 1280px;
             margin: 0 auto;
-            padding-top: 40px;
-            border-top: 1px solid #1e4459;
-            text-align: center;
-            margin-top: 60px;
-            font-size: 0.95rem;
-            opacity: 0.7;
+            padding: 0 24px;
         }
-
         @media (max-width: 992px) {
             .two-column {
                 grid-template-columns: 1fr;
@@ -2809,14 +2689,7 @@ h5{
         }
 
 
-    /* Footer */
-    footer {
-      background: #222;
-      color: #ddd;
-      padding: 3rem 2rem;
-      text-align: center;
-    }
-
+   
     .services-grid-wrapper {
       display: grid !important;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
@@ -2850,9 +2723,10 @@ h5{
 
     .search-input,
     .search-type,
-    .search-location {
+    .search-location,
+    .search-price {
       flex: 1 1 220px;
-      width: 100%;
+     
     }
 
     .search-btn {

@@ -1,13 +1,89 @@
-import { houselisting } from "./MADEHOME.JS"
 
-// Get house data from localStorage
-let selectedHouse = JSON.parse(localStorage.getItem('selectedHouse'))
 
-// If no data, show default message
-if (!selectedHouse) {
-    console.log('No house selected')
+const firebaseConfig = {
+  apiKey: "AIzaSyDbKc5xz9p5T6_nG3EVHs8ED1HmD5_eJM",
+  authDomain: "myhomelisting-8260e.firebaseapp.com",
+  projectId: "myhomelisting-8260e",
+  storageBucket: "myhomelisting-8260e.firebasestorage.app",
+  messagingSenderId: "223110757426",
+  appId: "1:223110757426:web:2d3c923132577232ef902b"
+};
+
+const getQueryParam = (name) => new URLSearchParams(window.location.search).get(name);
+
+const normalizeHouseData = (rawHouse) => {
+    if (!rawHouse || typeof rawHouse !== 'object') return null
+
+    const parseNumber = (value) => {
+        if (value == null || value === '') return null
+        if (typeof value === 'number') return value
+        const numeric = Number(String(value).replace(/[^0-9.-]/g, ''))
+        return Number.isFinite(numeric) ? numeric : null
+    }
+
+    const gallery = Array.isArray(rawHouse.gallery)
+        ? rawHouse.gallery.filter(item => item)
+        : Array.isArray(rawHouse.images)
+            ? rawHouse.images.filter(item => item)
+            : []
+
+    return {
+        id: rawHouse.id || rawHouse.docId || rawHouse.documentId || rawHouse.firebaseId || rawHouse.propertyId || rawHouse.code || null,
+        venue: rawHouse.venue || rawHouse.title || rawHouse.name || rawHouse.propertyVenue || rawHouse.listingTitle || '',
+        location: rawHouse.location || rawHouse.locationArea || rawHouse.state || rawHouse.address || '',
+        description: rawHouse.description || rawHouse.details || rawHouse.summary || rawHouse.descriptionText || '',
+        servicetype: rawHouse.servicetype || rawHouse.serviceType || rawHouse.propertyType || '',
+        bedspace: rawHouse.bedspace || rawHouse.bedSpace || rawHouse.bedrooms || '',
+        bathspace: rawHouse.bathspace || rawHouse.bathSpace || rawHouse.bathrooms || '',
+        compoundspace: rawHouse.compoundspace || rawHouse.compoundSpace || rawHouse.compound || '',
+        basicFee: parseNumber(rawHouse.basicFee || rawHouse.basic_price || rawHouse.basicPrice || rawHouse.basic),
+        agentFee: parseNumber(rawHouse.agentFee || rawHouse.agent_fee || rawHouse.agentPrice || rawHouse.agent),
+        cautionFee: parseNumber(rawHouse.cautionFee || rawHouse.caution_fee || rawHouse.caution),
+        documentation: parseNumber(rawHouse.documentation || rawHouse.documentationFee || rawHouse.documentation_fee || rawHouse.documentationCost),
+        inspection: parseNumber(rawHouse.inspection || rawHouse.inspectionFee || rawHouse.inspection_fee),
+        totalFee: parseNumber(rawHouse.totalFee || rawHouse.Totalprice || rawHouse.total_price || rawHouse.totalPrice),
+        image: rawHouse.image || (gallery.length ? gallery[0] : ''),
+        gallery,
+        raw: rawHouse
+    }
 }
- else {
+
+let selectedHouse = null;
+
+const initFirebase = () => {
+    if (!window.firebase) {
+        console.error('Firebase SDK not loaded. Make sure the Firebase scripts are included in detailpage.html.');
+        return null;
+    }
+
+    if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+    }
+    return firebase.firestore();
+}
+
+const showDetailError = (message) => {
+    const main = document.querySelector('main.detail-page') || document.body;
+    const errorHtml = `
+        <div class="detail-error" style="padding: 32px; text-align: center; color: #b91c1c; font-size: 1.1rem;">
+            ${message}
+        </div>
+    `;
+    if (main) {
+        main.innerHTML = errorHtml;
+    } else {
+        document.body.innerHTML = errorHtml;
+    }
+}
+
+const renderHouseDetails = (house) => {
+    if (!house) {
+        console.log('No house selected');
+        return;
+    }
+
+    selectedHouse = house;
+
     // Update image gallery
     const sliderViewer = document.querySelector('.slide-viewer')
     const sliderDots = document.querySelector('.slider-dots')
@@ -170,26 +246,28 @@ if (!selectedHouse) {
     setFeeRow('.basic-fee', selectedHouse.basicFee);
     setFeeRow('.agent-fee', selectedHouse.agentFee ?? (selectedHouse.basicFee ? selectedHouse.basicFee / 10 : null));
     setFeeRow('.caution-fee', selectedHouse.cautionFee);
-    setFeeRow('.documentation-fee', selectedHouse.documentaton);
+    setFeeRow('.documentation-fee', selectedHouse.documentation);
     setFeeRow('.inspection-fee', selectedHouse.inspection);
 
     const totalFee = document.querySelector('.total-fee');
     if (totalFee) {
-        const totalValue = selectedHouse.totalFee != null
-            ? selectedHouse.totalFee
-            : [
-                numericValue(selectedHouse.basicFee),
-                numericValue(selectedHouse.agentFee) ?? (selectedHouse.basicFee ? selectedHouse.basicFee / 10 : 0),
-                numericValue(selectedHouse.inspection)
-            ].reduce((sum, amount) => sum + (amount || 0), 0);
+        // Auto-calculate total from all non-zero fees
+        const fees = [
+            numericValue(selectedHouse.basicFee),
+            numericValue(selectedHouse.agentFee),
+            numericValue(selectedHouse.cautionFee),
+            numericValue(selectedHouse.documentation),
+            numericValue(selectedHouse.inspection)
+        ];
+        
+        const totalValue = fees.reduce((sum, amount) => sum + (amount && amount > 0 ? amount : 0), 0);
 
-        totalFee.textContent = typeof totalValue === 'number'
-            ? '₦' + totalValue.toLocaleString()
-            : '₦' + String(totalValue).trim();
+        totalFee.textContent = '₦' + totalValue.toLocaleString();
     }
+};
 
-    const getBookingOverlay = () => document.querySelector('.booking-modal-overlay')
-    const removeBookingOverlay = () => {
+const getBookingOverlay = () => document.querySelector('.booking-modal-overlay')
+const removeBookingOverlay = () => {
         const overlay = getBookingOverlay()
         if (overlay) overlay.remove()
     }
@@ -246,6 +324,40 @@ if (!selectedHouse) {
         })
     }
 
+const loadSelectedHouse = () => {
+    const propertyId = getQueryParam('id');
+    const db = initFirebase();
+
+    if (propertyId && db) {
+        console.log(`Loading property from Firebase by ID: ${propertyId}`);
+        db.collection('listings').doc(propertyId).get()
+            .then(doc => {
+                if (!doc.exists) {
+                    const message = `No listing found for ID: ${propertyId}`;
+                    console.error(message);
+                    showDetailError(message);
+                    return;
+                }
+                const propertyData = {
+                    ...doc.data(),
+                    id: doc.id
+                };
+                renderHouseDetails(normalizeHouseData(propertyData));
+            })
+            .catch(error => {
+                console.error('Error fetching property from Firebase:', error);
+                showDetailError('Error fetching property from Firebase. Please check your console for details.');
+            });
+        return;
+    }
+
+    const message = 'No property selected. Open detailpage.html?id=<LISTING_ID> or select a property from the listing page.';
+    console.error(message);
+    showDetailError(message);
+};
+
+loadSelectedHouse();
+
 // Booking functionality
 document.addEventListener('DOMContentLoaded', function() {
     const bookingButton = document.querySelector('.bookings');
@@ -274,7 +386,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const basicFee = selectedHouse.basicFee ?? null;
             const agentFee = basicFee ? basicFee / 10 : null;
             const cautionFee = selectedHouse.cautionFee ?? null;
-            const documentationFee = selectedHouse.documentaton ?? null;
+            const documentationFee = selectedHouse.documentation ?? null;
             const inspectionFee = selectedHouse.inspection ?? null;
             
             // Calculate total only from non-null fees
@@ -360,5 +472,4 @@ function submitToGoogleSheets(data) {
             bookingButton.disabled = false;
         }
     });
-}
 }

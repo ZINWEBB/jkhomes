@@ -1,11 +1,11 @@
 import { houselisting } from "./MADEHOME.JS"
 
 // Results containers: properties page or Index page
-
-const searchbox= document.querySelector('.search-input').value=777
-const searchselect=document.querySelector('.search-location')
-const searchtype=document.querySelector('.search-type')
+const searchselect = document.querySelector('.search-location')
+const searchtype = document.querySelector('.search-type')
 const propertyDiv = document.querySelector('.property-div')
+const rentGrid = document.querySelector('.feature-grid-rent-container')
+const saleGrid = document.querySelector('.feature-grid-sale-container')
 const homeDisplaySearch = document.querySelector('.all-features-properties')
 const resultsRoot = propertyDiv || rentGrid || saleGrid || null
 
@@ -119,12 +119,20 @@ function displayProperties(properties) {
                 ? `₦${house.totalFee.toLocaleString()}`
                 : house.totalFee || '₦0'
 
+        const isVideoUrl = (url) => /\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(String(url));
+        const videoMimeType = (url) => {
+          const ext = String(url || '').split('?')[0].split('#')[0].split('.').pop().toLowerCase();
+          if (ext === 'webm') return 'video/webm';
+          if (ext === 'ogg' || ext === 'ogv') return 'video/ogg';
+          return 'video/mp4';
+        };
+
         const propertyCard = `
             <div class="feature-grid-container">
                 <div class="feature-box" data-property-id="${house.id}">
                     <div class="feature-image-div">
-                        ${String(house.image || '').toLowerCase().endsWith('.mp4')
-                            ? `<video width="100%" autoplay muted loop class="feature-image" poster="../images/house3.jpg"><source src="${house.image}" type="video/mp4"></video>`
+                        ${isVideoUrl(house.image)
+                            ? `<video width="100%" autoplay muted loop class="feature-image" poster="../images/house3.jpg"><source src="${house.image}" type="${videoMimeType(house.image)}"></video>`
                             : `<img src="${house.image}" alt="${house.venue}" class="feature-image">`
                         }
                         <button class="feature-price">${formattedPrice}</button>
@@ -168,7 +176,9 @@ document.addEventListener('click', (event) => {
     if (!selectedProperty) return
 
     localStorage.setItem('selectedHouse', JSON.stringify(selectedProperty))
-    window.location.href = 'detailpage.html'
+    // Route to detail page relative to current location
+    const detailPageHref = location.pathname.includes('/HOMELINK-HTML/') ? 'detailpage.html' : './HOMELINK-HTML/detailpage.html'
+    window.location.href = detailPageHref
 })
 
 initSearch()

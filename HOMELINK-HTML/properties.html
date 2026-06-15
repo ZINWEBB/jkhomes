@@ -33,6 +33,15 @@
           <option value="Sale">Sale</option>
         </select>
 
+        <select id="price-select" class="search-location">
+          <option value="All price ranges">All price ranges</option>
+          <option value="0-100000">Under ₦100,000</option>
+          <option value="100000-300000">₦100,000 - ₦300,000</option>
+          <option value="300000-700000">₦300,000 - ₦700,000</option>
+          <option value="700000-1500000">₦700,000 - ₦1,500,000</option>
+          <option value="1500000-999999999">Above ₦1,500,000</option>
+        </select>
+
         <button class="search-btn" type="button">Search</button>
       </div>
       <p class="property-summary">Discover our latest homes with crisp images, modern interiors, and trusted property details.</p>
@@ -60,8 +69,12 @@
       </div>
     </section>
   </main>
-<script type="module" src="..HOMEKINK-JS/detailpage.js"></script>
-  <script type="module" src="../HOMELINK-JS/search.js"></script>
+
+   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<script type="module" src="../HOMELINK-JS/propertieslisting.js"></script>
+ 
 </body>
 
 </html>

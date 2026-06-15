@@ -25,6 +25,14 @@
     const textValue = (value) =>
         String(value || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 
+    const isVideoUrl = (url) => /\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(String(url));
+    const videoMimeType = (url) => {
+      const ext = String(url || '').split('?')[0].split('#')[0].split('.').pop().toLowerCase();
+      if (ext === 'webm') return 'video/webm';
+      if (ext === 'ogg' || ext === 'ogv') return 'video/ogg';
+      return 'video/mp4';
+    };
+
     // Save original featured content
     function saveOriginalContent() {
         if (resultsContainer) {
@@ -66,8 +74,8 @@
                     <div class="feature-grid-container">
                         <div class="feature-box" data-property-id="${house.id}">
                             <div class="feature-image-div">
-                                ${String(house.image || '').toLowerCase().endsWith('.mp4')
-                                    ? `<video width="100%" autoplay muted loop class="feature-image"><source src="${house.image}" type="video/mp4"></video>`
+                                ${isVideoUrl(house.image)
+                                    ? `<video width="100%" autoplay muted loop class="feature-image" playsinline><source src="${house.image}" type="${videoMimeType(house.image)}"></video>`
                                     : `<img src="${house.image}" alt="${house.venue}" class="feature-image">`
                                 }
                                 <button class="feature-price">${price}</button>

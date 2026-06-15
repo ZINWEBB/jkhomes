@@ -1,134 +1,527 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Property Details | MADEHOME</title>
-    <link rel="stylesheet" href="../HOMELINK-CSS/HOMELINK.CSS">
-    
-  </head>
-  <body >
-   
-    </nav>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details</title>
+  <link rel="stylesheet" href="../HOMELINK-CSS/HOMELINK.CSS">
+  
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 
-    <main class="detail-page">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #0f172a;
+      background: #f0f6ff;
+    }
 
-     
-      <section class="detail-hero">
-        <div class="detail-container">
-          <div class="detail-image-div">
-            <div class="detail-slider">
-              <div class="slide-viewer"></div>
-              <button type="button" class="slider-arrow slider-prev" aria-label="Previous media">‹</button>
-              <button type="button" class="slider-arrow slider-next" aria-label="Next media">›</button>
-              <div class="slider-dots"></div>
-            </div>
-          </div>
+    * {
+      box-sizing: border-box;
+    }
 
-          <div class="details-info-div">                      <div class="detail-header">
-              <div>
-                <p class="property-label">Featured Property</p>
-                <h1 class="property-title">Cozy home with premium finishes</h1>
-                <p class="property-location">Ringroad, Jos</p>
-              </div>
-              <div class="property-badge"> Available now</div>
-            </div>
+    html {
+      font-size: 16px;
+    }
 
-            <div class="property-meta-grid">
-              <div class="property-meta"><strong>ID</strong><span id="meta-property-id">—</span></div>
-              <div class="property-meta"><strong>Type</strong><span id="meta-property-type">—</span></div>
-              <div class="property-meta"><strong>Bedrooms</strong><span id="meta-property-bed">—</span></div>
-              <div class="property-meta"><strong>Bathrooms</strong><span id="meta-property-bath">—</span></div>
-            </div>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #eef4fb 0%, #f7fbff 100%);
+      color: #0f172a;
+      font-family: 'Poppins', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: 0.01em;
+    }
 
-            <div class="property-summary">
-              <h2> Description</h2>
-              <p class="descriptions">Enjoy elegant interiors and excellent location near shopping, transport, and green spaces. This property blends modern comfort with affordable pricing for a seamless living experience.</p>
-            </div>
+    .page-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 40px;
+    }
 
-            <div class="detail-highlights">
-              <div class="highlight-card">
-                <h3>Move-In Ready</h3>
-                <p>Fully tiled, secure compound, and neat finishing throughout.</p>
-              </div>
-              <div class="highlight-card">
-                <h3>Trusted Support</h3>
-                <p>Fast reservation and friendly local support from MADEHOME experts.</p>
-              </div>
-            </div>
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 14px 40px rgba(30, 64, 175, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
 
-            <div class="feebox">
-              <div class="fee-row">
-                <span>BASIC FEE</span>
-                <strong class="basic-fee">124,500</strong>
-              </div>
-              <div class="fee-row">
-                <span>AGENT FEE</span>
-                <strong class="agent-fee">12,000</strong>
-              </div>
+    .back-btn:hover {
+      transform: translateY(-1px);
+      background: #2563eb;
+    }
 
-               <div class="fee-row">
-                <span>CAUTION FEE(refundable)</span>
-                <strong class="caution-fee">12,000</strong>
-              </div>
+    .detail-container {
+      margin-top: 24px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 30px 80px rgba(15, 23, 42, 0.1);
+    }
 
-               <div class="fee-row">
-                <span>DOCUMENTATON</span>
-                <strong class="documentation-fee">12,000</strong>
-              </div>
+    .hero-panel {
+      position: relative;
+    }
 
+    .slide-viewer {
+      width: 100%;
+      min-height: 620px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
 
-              <div class="fee-row">
-                <span>INSPECTION <span>(EXCLUSIVE)</span></span>
-                <strong class="inspection-fee">3,000</strong>
-              </div>
-              <div class="fee-row total-row">
-                <span>TOTAL</span>
-                <strong class="total-fee">145,000</strong>
-              </div>
-            </div>
+    .slide-placeholder {
+      display: grid;
+      place-items: center;
+      min-height: 620px;
+      color: #475569;
+      font-size: 1.05rem;
+    }
 
-            <div class="booking-form">
-              <h3>Complete Your Booking</h3>
-              <input type="text" id="customer-name" placeholder="Enter your full name" required>
-              <input type="email" id="customer-email" placeholder="Enter your email address" required>
-              <input type="tel" id="customer-phone" placeholder="Enter your phone number" required>
-              <small>We'll send confirmation to both your email and property management</small>
-            </div>
+    @media (min-width: 1200px) {
+      .slide-viewer,
+      .slide-placeholder {
+        min-height: 700px;
+      }
+    }
 
-            <div class="detail-actions">
-              <button class="bookings">Book Now</button>
-              <a href="properties.html" class="secondary-btn">Back to Listings</a>
-            </div>
+    .slide-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-            <div class="contact-section">
-              <h3 class="detail-contact-us">Contact Us</h3>
-              <div class="contact-flex">
-                <div class="contact-item">
-                  <a href="https://wa.me/yournumber" class="contact-link">
-                    <i class="fab fa-whatsapp contact-icon"></i>
-                    <span class="contact-label">WhatsApp</span>
-                  </a>
-                </div>
-                <div class="contact-item">
-                  <a href="tel:yournumber" class="contact-link">
-                    <i class="fas fa-phone contact-icon"></i>
-                    <span class="contact-label">Call</span>
-                  </a>
-                </div>
-                <div class="contact-item">
-                  <a href="mailto:your@email.com" class="contact-link">
-                    <i class="fas fa-envelope contact-icon"></i>
-                    <span class="contact-label">Email</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+    .slider-controls {
+      position: absolute;
+      inset: auto 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .slider-arrow {
+      pointer-events: all;
+      background: rgba(15, 23, 42, 0.7);
+      color: #fff;
+      border: none;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .slider-arrow:hover {
+      transform: scale(1.05);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .detail-badge {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #1e3a8a;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 24px 40px rgba(15, 23, 42, 0.09);
+      backdrop-filter: blur(10px);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr;
+      gap: 30px;
+      padding: 36px 36px 40px;
+    }
+
+    .heading-group {
+      margin-bottom: 24px;
+    }
+
+    .property-title {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .property-location {
+      margin-top: 12px;
+      font-size: 1rem;
+      color: #475569;
+    }
+
+    .property-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 28px 0;
+    }
+
+    .meta-chip {
+      flex: 1 1 140px;
+      min-width: 140px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .section-card {
+      background: #f8fafc;
+      border-radius: 24px;
+      padding: 26px 26px 22px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .section-label {
+      margin: 0 0 18px;
+      color: #1d4ed8;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .descriptions {
+      margin: 0;
+      line-height: 1.95;
+      color: #172554;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    .fee-grid {
+      margin-top: 16px;
+      padding-top: 18px;
+    }
+
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+      color: #334155;
+      font-size: 0.98rem;
+    }
+
+    .fee-row:last-child {
+      border-bottom: none;
+    }
+
+    .fee-row strong,
+    .fee-total {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .fee-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.28);
+      margin-top: 12px;
+      font-size: 1rem;
+    }
+
+    .sidebar-panel {
+      display: grid;
+      gap: 22px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 1rem;
+      color: #0f172a;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .bookings {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 16px 18px;
+      border: none;
+      border-radius: 16px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bookings:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.16);
+    }
+
+    .contact-section {
+      padding-top: 0;
+    }
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      color: #0f172a;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: 0 22px 50px rgba(59, 130, 246, 0.14);
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .contact-call .contact-icon {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .contact-whatsapp .contact-icon {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .contact-email .contact-icon {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .contact-item span:last-child {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      font-size: 0.95rem;
+    }
+
+    .detail-footer {
+      text-align: center;
+      padding: 20px 0 0;
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 1024px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-shell {
+        padding: 20px 18px 30px;
+      }
+
+      .slide-viewer,
+      .slide-placeholder {
+        min-height: 360px;
+      }
+
+      .detail-container {
+        margin-top: 18px;
+      }
+
+      .property-meta {
+        gap: 12px;
+      }
+
+      .contact-actions {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page-shell {
+        padding: 16px 14px 24px;
+      }
+
+      .back-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .slider-controls {
+        display: none;
+      }
+
+      .slide-viewer,
+      .slide-placeholder {
+        min-height: 260px;
+      }
+
+      .detail-grid {
+        padding: 24px 20px 28px;
+      }
+
+      .property-title {
+        font-size: 1.8rem;
+      }
+
+      .property-location,
+      .contact-item span:last-child,
+      .fee-row,
+      .form-group input {
+        font-size: 0.95rem;
+      }
+
+      .contact-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-chip {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <button class="back-btn" onclick="window.history.back()">← Back to Listings</button>
+
+    <article class="detail-container">
+      <section class="hero-panel">
+        <div class="slide-viewer" id="slideViewer">
+          <div class="slide-placeholder">Loading images...</div>
         </div>
-      </section>
-    </main>
 
-    <script type="module" src="../HOMELINK-JS/detailpage.js"></script>
-  </body>
+        <div class="slider-controls">
+          <button class="slider-arrow slider-prev" aria-label="Previous slide">‹</button>
+          <button class="slider-arrow slider-next" aria-label="Next slide">›</button>
+        </div>
+
+        <div class="detail-badge">Featured Property</div>
+      </section>
+
+      <div class="detail-grid">
+        <main class="main-content">
+          <div class="heading-group">
+            <h1 class="property-title">Loading...</h1>
+            <p class="property-location"></p>
+          </div>
+
+          <div class="property-meta">
+            <div class="meta-chip"><strong>BOOKING ID</strong><br><span id="meta-booking-id">N/A</span></div>
+            <div class="meta-chip"><strong>Bedrooms</strong><br><span id="meta-property-bed">N/A</span></div>
+            <div class="meta-chip"><strong>Bathrooms</strong><br><span id="meta-property-bath">N/A</span></div>
+            <div class="meta-chip"><strong>Type</strong><br><span id="meta-property-servicetype">N/A</span></div>
+          </div>
+
+          <section class="section-card">
+            <p class="section-label">About this property</p>
+            <p class="descriptions"></p>
+          </section>
+
+          <section class="section-card fee-grid">
+            <p class="section-label">Price Breakdown</p>
+            <div class="fee-row"><span>Basic Fee</span><span class="basic-fee">₦0</span></div>
+            <div class="fee-row"><span>Agent Fee</span><span class="agent-fee">₦0</span></div>
+            <div class="fee-row"><span>Caution Fee</span><span class="caution-fee">₦0</span></div>
+            <div class="fee-row"><span>Documentation Fee</span><span class="documentation-fee">₦0</span></div>
+            <div class="fee-row"><span>Inspection Fee</span><span class="inspection-fee">₦0</span></div>
+            <div class="fee-row fee-total"><span>Total</span><span class="total-fee">₦0</span></div>
+          </section>
+        </main>
+
+        <aside class="sidebar-panel">
+          <section class="section-card">
+            <p class="section-label">Book This Property</p>
+            <div class="form-group">
+              <input type="text" id="customer-name" placeholder="Your Full Name">
+              <input type="email" id="customer-email" placeholder="Your Email">
+              <input type="tel" id="customer-phone" placeholder="Your Phone Number">
+            </div>
+            <button class="bookings">Book Now</button>
+          </section>
+
+          <section class="section-card contact-section">
+            <p class="section-label">Quick Contact</p>
+            <div class="contact-actions">
+              <a href="tel:+2348000000000" class="contact-item contact-call">
+                <span class="contact-icon">📞</span>
+                <span>Call Agent</span>
+              </a>
+              <a href="https://wa.me/2348000000000" target="_blank" class="contact-item contact-whatsapp">
+                <span class="contact-icon">💬</span>
+                <span>WhatsApp</span>
+              </a>
+              <a href="mailto:info@youragency.com" class="contact-item contact-email">
+                <span class="contact-icon">✉️</span>
+                <span>Email</span>
+              </a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </article>
+  </div>
+
+  <script src="../HOMELINK-JS/detailpage.js"></script>
+</body>
 </html>

@@ -1,90 +1,337 @@
 <!DOCTYPE html>
 <HTML>
     <HEAD> 
+        <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #1a1a1a;
+            font-weight: 700;
+            font-size: 26px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: #1b10b9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #2910b9;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-property {
+            background-color: #10b981;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .add-property:hover {
+            background-color: #1d0f99;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background-image: linear-gradient(rgba(0,0,0,0.35),
+             rgba(0,0,0,0.35)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            max-width: 700px;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 500px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            background: white;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 900px;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 18px 24px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: #060058;
+        }
+
+        select {
+            padding: 18px 24px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            background: white;
+        }
+
+        .search-btn {
+            background-color: #10b981;
+            color: white;
+            padding: 18px 48px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 17px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            background-color: #15008f;
+        }
+
+        .stats {
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* Curved Section */
+        .clients-section {
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+            background: white;
+            padding: 80px 40px 60px;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .clients-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .section-header span {
+            color: #3510b9;
+            
+            font-weight: 600;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 40px;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .client-logo {
+            font-weight: 700;
+            font-size: 18px;
+            color: #000000;
+            text-align: center;
+            opacity: 0.8;
+            transition: all 0.3s;
+        }
+
+        .client-logo:hover {
+            opacity: 1;
+            color: #2910b9;
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 42px;
+            }
+            
+            .search-form {
+                flex-direction: column;
+            }
+            
+            .search-input, select, .search-btn {
+                width: 100%;
+            }
+        }
+    </style>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
         <title>MADEHOME</title>
 
         
         <link rel="stylesheet" href="./HOMELINK-CSS/HOMELINK.CSS">
+         <link rel="preconnect" href="https://fonts.googleapis.com">
+         
     </HEAD>
     <BODY>
         <main class="indexpage main-page">
 
-        <!-- Header -->
-  <header>
-    <nav>
-      <div class="logo">
-        <span>Home</span>Fast
-      </div>
-      
-      <ul class="nav-links">
-        <li><a href="#">HOME</a></li>
-        <li ><a href="./HOMELINK-HTML/properties.html">PROPERTIES</a></li>
-        <li><a href="#services">SERVICES</a></li>
-        
-        <li><a href="#meet-our-agents">AGENT</a></li>
-        <li><a href="#contact-body">CONTACT</a></li>
-      </ul>
+        <!-- Headers -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">🏠</div>
+                <span>HomiEst</span>
+            </a>
 
-     
-    </nav>
-  </header>
+            <ul class="nav-menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#operations-box">Services</a></li>
+                <li><a href="HOMELINK-HTML/properties.html">Property</a></li>
+                <li><a href="#meet-our-agents">Agent</a></li>
+                <li><a href="#contact-body">Contact</a></li>
+            </ul>
 
-  <!-- Hero Section -->
-
-  <section class="hero-sectionn">
-  <div class="hero">
-    <div class="hero-content">
-      <h1>Find the perfect place to<br>Live with your family</h1>
-      
-   
-      <div class="stats">
-        We've more than 54,000 apartments, plots & plots.
-      </div>
-    </div>
-</div>
-
-<div class="service-hero">
-    <div class="service-hero-list">
-      <article class="service-hero-card">
-        <div class="service-hero-icon"><img src="./images/cleaningbucket.png" alt=""></div>
-        <div>
-          <h4>Cleaning</h4>
+            <div class="nav-right">
+                <div class="icon-btn">🔍</div>
+            </div>
         </div>
-      </article>
+    </header>
 
-      <article class="service-hero-card">
-        <div class="service-hero-icon"><img  src="./images/pestcontrol.png" alt=""></div>
-        <div>
-          <h4>Fumigation</h4>
-        </div>
-      </article>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find the perfect place to<br>Live with your family</h1>
+            <p>Discover beautiful homes and apartments that fit your lifestyle.</p>
 
-      <article class="service-hero-card">
-        <div class="service-hero-icon"><img src="./images/truckmove.png" alt=""></div>
-        <div>
-          <h4>Moving</h4>
-        </div>
-      </article>
-
-      <article class="service-hero-card">
-        <div class="service-hero-icon"><img src="./images/electric.png" alt=""></div>
-        <div>
-          <h4>Electrical</h4>
-        </div>
-      </article>
-    </div>
-
-</div>
-</section>
-
-   <div class="search-container" style="margin-top: 5%; background-color: #1909a7;">
+            <div class="search-container" style="margin-top: 5%">
         <div class="search-bar">
           <input type="text" class="search-input" placeholder="Enter Property Name">
           <select class="search-type">
             <option>Select Type</option>
             <option>Sale</option>
             <option>Rent</option>
-            
           </select>
           <select class="search-location">
             <option>Select Location</option>
@@ -92,11 +339,44 @@
             <option>Lagos</option>
             <option>Port Harcourt</option>
           </select>
+          <select class="search-price">
+            <option>Select Price Range</option>
+            <option value="0-100000">Under ₦100,000</option>
+            <option value="100000-300000">₦100,000 - ₦300,000</option>
+            <option value="300000-700000">₦300,000 - ₦700,000</option>
+            <option value="700000-1500000">₦700,000 - ₦1,500,000</option>
+            <option value="1500000-999999999">Above ₦1,500,000</option>
+          </select>
           <button class="search-btn">SEARCH</button>
         </div>
       </div>
 
+    </section>
 
+    <!-- Clients / Partners Section -->
+    <section class="clients-section">
+        <div class="clients-container">
+            <div class="section-header">
+                <span >OUR SERVICES</span>
+            </div>
+
+            <div class="clients-grid">
+                 <div class="client-logo">PROPERTIES LISTING</div>
+                <div class="client-logo">CLEANING SERVICES</div>
+                <div class="client-logo">FUMIGATION SERVICES</div>
+                <div class="client-logo">MOVING AND PACKING</div>
+                <div class="client-logo">ELECTRICAL INSTALLATION</div>
+               
+               
+            </div>
+        </div>
+    </section>
+ 
+
+  
+
+
+<div id="gridContainer"></div>
   
 
 
@@ -113,7 +393,7 @@
 
 
 <div class="section-cta">
-<a href="properties.html" class="btn btn-secondary">More Properties</a>
+<a href="./HOMELINK-HTML/properties.html" class="btn btn-secondary">More Properties</a>
 </div>
 
 
@@ -289,6 +569,35 @@
         </div>
     </section>
 
+
+
+     <!-- How It Works -->
+    <section class="how-it-works">
+        <div style="max-width:1280px;margin:0 auto;padding:0px; color: #ffffff; background: #0f172a">
+            <div style="text-align:center;margin-bottom:60px;">
+                <h2 style="font-size:2.5rem;">How HomeHub Works</h2>
+                <p style="color:#cbd5e1;">From finding a home to settling in — we’ve got you covered</p>
+            </div>
+            <div class="how-grid">
+                <div style="text-align:center;">
+                    <div style="width:80px;height:80px;margin:0 auto 24px;background:#bfc4d4;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;">🔍</div>
+                    <h3 style="font-size:1.5rem;margin-bottom:12px;">1. Search & Discover</h3>
+                    <p>Browse homes or services in your area with powerful filters.</p>
+                </div>
+                <div style="text-align:center;">
+                    <div style="width:80px;height:80px;margin:0 auto 24px;background:#1e40af;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;">📅</div>
+                    <h3 style="font-size:1.5rem;margin-bottom:12px;">2. Book Instantly</h3>
+                    <p>Schedule services or connect with agents with one click.</p>
+                </div>
+                <div style="text-align:center;">
+                    <div style="width:80px;height:80px;margin:0 auto 24px;background:#1e40af;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;">⭐</div>
+                    <h3 style="font-size:1.5rem;margin-bottom:12px;">3. Enjoy Peace of Mind</h3>
+                    <p>Verified professionals, secure payments, and 24/7 support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Our Operations -->
      <section id="operations-box">
     <section class="operations" >
@@ -378,16 +687,14 @@
                 
                
             </article>
-            
-           
-   
-    </section>
-    
-           <!----------operation 5-------------------->
-     <div style=" display: flex; justify-content: center; margin-top: 50px; padding: 0px;" >
-            <article class="operation-card" style="width: 35%; ">
 
-                <div>
+
+              
+            <!----------operation 5------------------>
+            <article class="operation-card">
+
+                
+              <div>
                     <div class="operation-icon"> <img src="./images/electric.png" alt=""></div>
                 </div>
                 <div>
@@ -402,8 +709,15 @@
 
             
         </div>
-    </article>
-         
+                
+               
+            </article>
+            
+            
+           
+   
+    </section>
+    
 </div>  
     </section>
     </section>
@@ -420,17 +734,17 @@
             <div class="value-card">
                 <div class="value-icon">🔒</div>
                 <h3 style="font-size: 1.4rem; margin-bottom: 10px;">Trust</h3>
-                <p>Transparency and honesty in every interaction and transaction. We believe trust is the foundation of all successful relationships.</p>
+                
             </div>
             <div class="value-card">
                 <div class="value-icon">⭐</div>
                 <h3 style="font-size: 1.4rem; margin-bottom: 10px;">Excellence</h3>
-                <p>Uncompromising standards in service and property selection. We strive for perfection in everything we do.</p>
+              
             </div>
             <div class="value-card">
                 <div class="value-icon">🤝</div>
                 <h3 style="font-size: 1.4rem; margin-bottom: 10px;">Integrity</h3>
-                <p>Building long-term relationships based on ethical practices. Our word is our bond.</p>
+               
             </div>
         </div>
         <div class="hero-down" style="text-align: center; margin-top: 3rem;">
@@ -440,114 +754,6 @@
     </section>
 
 
-    <!-- UPDATED SECTION: RENTALS • SALES • LAND -->
-    <section class="rentals-land-section" id="rentals-land-sales">
-        <div class="rentals-land-container">
-            
-            <!-- Header -->
-            <div class="section-header">
-                <p class="section-subtitle">What We Offer</p>
-                <h2 class="section-title">Rentals • Property Sales • Land in Abuja</h2>
-            </div>
-
-            <!-- Three Cards -->
-            <div class="offerings-flex">
-
-                <!-- Rentals Card -->
-                <div class="offering-card">
-                    <div class="card-icon">
-                        
-                            <img style="width: 100%; height: 100%;" src="./images/interior5.jpg" alt="">
-                        </div>
-                    
-                    <div class="card-content">
-                        <h3 class="card-title">Properties for Rent</h3>
-                        <p class="card-subtitle">Modern homes &amp; apartments</p>
-                        
-                        <div class="stats">
-                            <div class="stat-item">
-                                <div class="stat-number">420+</div>
-                             <div class="stat-label">Active Rentals</div>
-                            </div>
-                            
-                        </div>
-                        
-                        <p class="card-description">
-                            Fully furnished &amp; unfurnished apartments, duplexes, and office spaces 
-                            in prime locations. Fast leasing with flexible terms.
-                        </p>
-                        
-                        <button onclick="window.location.href='#rentals'" class="cta-btn">
-                            Browse All Rentals →
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Property Sales Card (NEW THIRD CARD) -->
-                <div class="offering-card">
-                    <div class="card-icon">
-                         
-                            <img style="width: 100%; height: 100%;" src="./images/interior4.jpg" alt="">
-                        
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">Properties for Sale</h3>
-                        <p class="card-subtitle">Homes, duplexes &amp; luxury estates</p>
-                        
-                        <div class="stats">
-                            <div class="stat-item">
-                                <div class="stat-number">150+</div>
-                                <div class="stat-label">Active Listings</div>
-                            </div>
-                            
-                        </div>
-                        
-                        <p class="card-description">
-                            Ready-to-move homes, off-plan developments, and luxury estates across 
-                           part of Nigeria &amp; more. Full title &amp; expert negotiation.
-                        </p>
-                        
-                        <button onclick="window.location.href='#property-sales'" class="cta-btn">
-                            Browse Properties for Sale →
-                        </button>
-                    </div>
-                </div>
-
-              
-                <!-- Land Sales Card -->
-                <div class="offering-card">
-                     <div class="card-icon">
-                         
-                            <img style="width: 100%; height: 100%;" src="./images/interior8.jpg" alt="">
-                        
-                    </div>
-                    <div class="card-content">
-                        <h3 class="card-title">Land for Sale</h3>
-                        <p class="card-subtitle">Prime plots &amp; development land</p>
-                        
-                        <div class="stats">
-                            <div class="stat-item">
-                                <div class="stat-number">100+</div>
-                                <div class="stat-label">Plots Available</div>
-                            </div>
-                            <div class="stat-item">
-                            </div>
-                        </div>
-                        
-                        <p class="card-description">
-                            Residential, commercial, and mixed-use land in parts of Nigeria 
-                            and other high-growth areas. Title documents ready.
-                        </p>
-                        
-                        <button onclick="window.location.href='#land-sales'" class="cta-btn">
-                            View Available Land →
-                        </button>
-                </div>
-                    </div>
-
-            </div>
-        </div>
-    </section>
 
   
 
@@ -559,7 +765,6 @@
             
             <!-- Header -->
             <div class="section-header">
-                <p class="expert-team">Connect with Agents</p>
                 <h2 class="main-title">Meet Top Agents </h2>
             </div>
 
@@ -637,7 +842,7 @@
         </div>
         <div class="contact-detail">
             <span>Address</span>
-            <p>123 Home Street, Rayfield, Jos, Nigeria</p>
+            <p>123 Home Street, </p>
         </div>
     </div>
 
@@ -657,7 +862,7 @@
         </div>
         <div class="contact-detail">
             <span>Email</span>
-            <p>koplamajohn@gmail.com</p>
+            <p>koplamajoh</p>
         </div>
     </div>
 
@@ -703,191 +908,321 @@
 
 
   <!-- Footer -->
-    <footer >
-        <div class="footer-content" >
+    <footer>
+        <div class="footer-grid">
             <div>
-                <h2 style="font-size: 2rem; margin-bottom: 1rem;">Premier Estates Abuja</h2>
-                <p style="color: #a3b8c9; max-width: 380px;">
-                    Curating Nigeria's finest properties with integrity, expertise, and excellence since 2018.
-                </p>
+                <div class="logo" style="color:white;margin-bottom:16px;">HomeHub</div>
+                <p>Making home ownership and maintenance simple and reliable.</p>
             </div>
             <div>
-                <h4 style="margin-bottom: 1.2rem; color: var(--gold);">Quick Links</h4>
-                <p><a href="#" style="color: #a3b8c9; text-decoration: none;">Properties</a></p>
-                <p><a href="#" style="color: #a3b8c9; text-decoration: none;">Services</a></p>
-                <p><a href="#" style="color: #a3b8c9; text-decoration: none;">Our Team</a></p>
+                <h4 style="color:white;margin-bottom:16px;">Platform</h4>
+                <p><a href="#" style="color:#94a3b8;text-decoration:none;">Browse Homes</a></p>
+                <p><a href="#" style="color:#94a3b8;text-decoration:none;">Book Services</a></p>
+                <p><a href="#" style="color:#94a3b8;text-decoration:none;">Become a Provider</a></p>
             </div>
             <div>
-                <h4 style="margin-bottom: 1.2rem; color: var(--gold);">Contact</h4>
-                <p style="color: #a3b8c9;">+234 803 555 0198</p>
-                <p style="color: #a3b8c9;">info@premierestatesabuja.com</p>
-                <p style="color: #a3b8c9; margin-top: 1rem;">Wuse II, Abuja, Nigeria</p>
+                <h4 style="color:white;margin-bottom:16px;">Company</h4>
+                <p><a href="#" style="color:#94a3b8;text-decoration:none;">About Us</a></p>
+                <p><a href="#" style="color:#94a3b8;text-decoration:none;">Careers</a></p>
+                <p><a href="#" style="color:#94a3b8;text-decoration:none;">Blog</a></p>
             </div>
             <div>
-                <h4 style="margin-bottom: 1.2rem; color: var(--gold);">Follow Us</h4>
-                <p style="color: #a3b8c9;">Instagram • LinkedIn • Twitter</p>
+                <h4 style="color:white;margin-bottom:16px;">Support</h4>
+                <p><a href="#" style="color:#94a3b8;text-decoration:none;">Help Center</a></p>
+                <p><a href="#" style="color:#94a3b8;text-decoration:none;">Safety</a></p>
+                <p><a href="#" style="color:#94a3b8;text-decoration:none;">Terms of Service</a></p>
+                <p><a href="#" style="color:#94a3b8;text-decoration:none;">Privacy Policy</a></p>
             </div>
         </div>
-        <div class="footer-bottom">
-            © 2026 Premier Estates Abuja. All Rights Reserved.
+        <div style="text-align:center;margin-top:60px;padding-top:32px;border-top:1px solid #334155;">
+            © 2026 HomeHub. All rights reserved.
         </div>
     </footer>
     </main>
-<script type="module" src="./HOMELINK-JS/latestfeature.js"></script>
+    <script>
+  let allHouses = [];
+
+  async function loadListings() {
+    const container = document.getElementById('listings');
+    container.innerHTML = '<p>Loading listings...</p>';
+
+    try {
+      const res = await fetch('/.netlify/functions/get-listing');
+      allHouses = await res.json();
+
+      if (allHouses.length === 0) {
+        container.innerHTML = '<p>No listings available at the moment.</p>';
+        return;
+      }
+
+      renderListings(allHouses);
+      setupFilters();
+
+    } catch (e) {
+      container.innerHTML = '<p>Error loading listings. Please try again later.</p>';
+      console.error(e);
+    }
+
+    const isVideoUrl = (url) => /\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(String(url));
+    const videoMimeType = (url) => {
+      const ext = String(url || '').split('?')[0].split('#')[0].split('.').pop().toLowerCase();
+      if (ext === 'webm') return 'video/webm';
+      if (ext === 'ogg' || ext === 'ogv') return 'video/ogg';
+      return 'video/mp4';
+    };
+    const renderCardMedia = (url, alt = 'Listing') => {
+      if (isVideoUrl(url)) {
+        return `<video width="100%" autoplay muted loop class="feature-image" playsinline><source src="${url}" type="${videoMimeType(url)}"></video>`;
+      }
+      return `<img src="${url || 'https://via.placeholder.com/300x200?text=House'}" alt="${alt}" onerror="this.src='https://via.placeholder.com/300x200?text=House'">`;
+    };
+
+    window.changeMainImage = (element) => {
+      const card = element.closest('.card');
+      if (!card) return;
+      const mainMedia = card.querySelector('.card-main-media');
+      if (!mainMedia) return;
+      const src = element.tagName === 'VIDEO'
+        ? element.currentSrc || element.querySelector('source')?.src
+        : element.src;
+      if (!src) return;
+      mainMedia.innerHTML = renderCardMedia(src, card.querySelector('h3')?.textContent || 'Listing');
+    };
+
+    const grid = document.getElementById('gridContainer') || document.getElementById('listings');
+    
+    if (houses.length === 0) {
+      grid.innerHTML = '<p>No listings match your filters.</p>';
+      return;
+    }
+
+    grid.innerHTML = houses.map(house => `
+      <div class="card">
+        <div class="card-main-media">
+          ${renderCardMedia(house.images?.[0], house.title)}
+        </div>
+        <div class="card-body">
+          <h3>${house.title}</h3>
+          <p class="price">₦${Number(house.fee).toLocaleString()}/year</p>
+          <p><strong>Location:</strong> ${house.location}</p>
+          
+          <a href="https://wa.me/${house.contact.replace(/\D/g,'')}" 
+             target="_blank" 
+             style="display:inline-block; margin: 10px 0; color:#0a8; text-decoration:none;">
+            💬 WhatsApp Agent
+          </a>
+
+          <div class="gallery">
+            ${ (Array.isArray(house.images) ? house.images : []).map(url => `
+              ${isVideoUrl(url)
+                ? `<video width="96" height="64" muted loop playsinline style="display:block; object-fit:cover; border-radius:8px; cursor:pointer;" onclick="changeMainImage(this)"><source src="${url}" type="${videoMimeType(url)}"></video>`
+                : `<img src="${url}" width="96" height="64" style="display:block; object-fit:cover; border-radius:8px; cursor:pointer;" onclick="changeMainImage(this)" onerror="this.style.display='none'">`
+              }
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `).join(''); 
+  }
+  </script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 <script src="./HOMELINK-JS/animaton.js"></script>
 <script src="./HOMELINK-JS/emailForm.js"></script>
-<script type="module">
-    
-    import { houselisting } from "../HOMELINK-JS/MADEHOME.JS";
+<script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDbKc5xz9p5sT6_nG3EVHs8ED1HmD5_eJM",
+      authDomain: "myhomelisting-8260e.firebaseapp.com",
+      projectId: "myhomelisting-8260e",
+      storageBucket: "myhomelisting-8260e.firebasestorage.app",
+      messagingSenderId: "223110757426",
+      appId: "1:223110757426:web:2d3c923132577232ef902b"
+    };
 
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    const featuredContainer = document.querySelector('.feature-grid-rent-container');
     const searchInput = document.querySelector('.search-input');
     const searchType = document.querySelector('.search-type');
     const searchLocation = document.querySelector('.search-location');
+    const searchPrice = document.querySelector('.search-price');
     const searchBtn = document.querySelector('.search-btn');
-    const resultsContainer = document.querySelector('.all-features-properties');
 
-    let currentProperties = [];
-    let originalContent = '';
+    let houselisting = [];
 
     const textValue = (value) =>
         String(value || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 
-    // Save original featured content
-    function saveOriginalContent() {
-        if (resultsContainer) {
-            originalContent = resultsContainer.innerHTML;
-        }
+    const isVideoUrl = (url) => /\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(String(url));
+    const videoMimeType = (url) => {
+      const ext = String(url || '').split('?')[0].split('#')[0].split('.').pop().toLowerCase();
+      if (ext === 'webm') return 'video/webm';
+      if (ext === 'ogg' || ext === 'ogv') return 'video/ogg';
+      return 'video/mp4';
+    };
+
+    function formatPrice(value) {
+      const amount = Number(value || 0);
+      return amount ? `₦${amount.toLocaleString()}` : '₦0';
     }
 
-    // Display Search Results with X button
-    function displaySearchResults(properties) {
-        if (!resultsContainer) return;
+    function normalizeListing(doc) {
+      const data = doc.data();
+      const priceNumber = Number(data.Totalprice || data.totalPrice || data.fee || data.basicFee || 0);
+      return {
+        id: doc.id,
+        title: data.title || data.venue || data.name || 'Featured Property',
+        description: data.description || data.details || data.summary || '',
+        image: Array.isArray(data.images) && data.images.length ? data.images[0] : data.image || '',
+        priceValue: priceNumber,
+        price: formatPrice(priceNumber),
+        servicetype: data.serviceType || data.servicetype || 'Property',
+        bedspace: data.bedSpace || data.bedspace || data.bedrooms || 'N/A',
+        bathspace: data.bathSpace || data.bathspace || data.bathrooms || 'N/A',
+        compoundspace: data.compoundSpace || data.compoundspace || data.compound || 'N/A',
+        locationArea: data.locationArea || data.location || data.address || 'Unknown Area',
+        state: data.state || data.location || 'Unknown State',
+        location: data.locationArea || data.location || data.state || data.address || 'Unknown Location'
+      };
+    }
 
-        let html = `
-            <div style="position: relative; margin-bottom: 25px;">
-                <!-- X Exit Button -->
-                <button id="exit-search" 
-                        style="position: absolute; top: 10px; right: 10px; 
-                               background: #e11d48; color: white; border: none; 
-                               width: 40px; height: 40px; border-radius: 50%; 
-                               font-size: 20px; cursor: pointer; z-index: 10;
-                               box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
-                    ✕
-                </button>
+    function parsePriceRange(value) {
+      const [min, max] = String(value).split('-').map((v) => Number(v.replace(/,/g, '').trim()));
+      return {
+        min: Number.isFinite(min) ? min : 0,
+        max: Number.isFinite(max) ? max : Number.MAX_SAFE_INTEGER,
+      };
+    }
+
+    function renderFeaturedProperties(properties) {
+      if (!featuredContainer) return;
+      featuredContainer.innerHTML = '';
+
+      if (!properties || properties.length === 0) {
+        featuredContainer.innerHTML = '<p style="color:#475569; padding: 30px 0;">No featured properties available yet.</p>';
+        return;
+      }
+
+      properties.forEach((house) => {
+        featuredContainer.innerHTML += `
+          <div class="feature-grid-container">
+            <div class="feature-box" data-property-id="${house.id}">
+              <div class="feature-image-div">
+                ${isVideoUrl(house.image)
+                  ? `<video width="100%" autoplay muted loop class="feature-image" playsinline><source src="${house.image}" type="${videoMimeType(house.image)}"></video>`
+                  : `<img src="${house.image || 'https://via.placeholder.com/400x300?text=Property'}" alt="${house.title}" class="feature-image">`
+                }
+                <button class="feature-price">${house.price}</button>
+                <button class="service-type">${house.servicetype}</button>
+              </div>
+              <div class="feature-details">
+                <h3 class="rooms">${house.title}</h3>
+                <div class="property-specs"><span>${house.bedspace}</span> | <span>${house.bathspace}</span> | <span>${house.compoundspace}</span></div>
+                <p class="property-description">${house.description ? house.description.substring(0, 110) + (house.description.length > 110 ? '...' : '') : ''}</p>
+                <h5>
+                  <div class="location-div">
+                    <img class="location-feature" src="./images/locationpin.png" alt="Location">
+                  </div>
+                  <div>
+                    <div class="location-area locations-area">${house.locationArea}</div>
+                    <div class="location-area locations-area">${house.state}</div>
+                  </div>
+                </h5>
+                <button class="book-now-btn" data-id="${house.id}">Book Now</button>
+              </div>
             </div>
-            <div class="search-results-grid">`;
-
-        if (!properties || properties.length === 0) {
-            html += `
-                <div style="grid-column: 1 / -1; text-align: center; padding: 80px 20px;">
-                    <h3>No properties found</h3>
-                    <p>Try different keywords or filters.</p>
-                </div>`;
-        } else {
-            properties.forEach((house, index) => {
-                const price = typeof house.totalFee === 'number' 
-                    ? `₦${house.totalFee.toLocaleString()}` 
-                    : house.totalFee || '₦0';
-
-                html += `
-                    <div class="feature-grid-container">
-                        <div class="feature-box" data-property-id="${house.id}">
-                            <div class="feature-image-div">
-                                ${String(house.image || '').toLowerCase().endsWith('.mp4')
-                                    ? `<video width="100%" autoplay muted loop class="feature-image"><source src="${house.image}" type="video/mp4"></video>`
-                                    : `<img src="${house.image}" alt="${house.venue}" class="feature-image">`
-                                }
-                                <button class="feature-price">${price}</button>
-                                <button class="service-type">${house.servicetype || 'Property'}</button>
-                            </div>
-                            <div class="feature-details">
-                                <h3 class="rooms">${house.venue}</h3>
-                                <div class="property-specs">
-                                    <span>${house.bedspace || 'N/A'}</span> | 
-                                    <span>${house.bathspace || 'N/A'}</span> | 
-                                    <span>${house.compoundspace || 'N/A'}</span>
-                                </div>
-                                <h5 class="location-row">${house.location || ''}</h5>
-                                <button class="book-now-btn" data-index="${index}">Book Now</button>
-                            </div>
-                        </div>
-                    </div>`;
-            });
-        }
-
-        html += `</div>`;
-        resultsContainer.innerHTML = html;
-
-        // Add click event for X button
-        document.getElementById('exit-search')?.addEventListener('click', showDefaultContent);
+          </div>`;
+      });
     }
 
-    // Restore default view
-    function showDefaultContent() {
-        if (resultsContainer && originalContent) {
-            resultsContainer.innerHTML = originalContent;
-            currentProperties = [];
-            
-            // Optional: Clear search inputs when exiting
-            if (searchInput) searchInput.value = '';
-            if (searchType) searchType.value = 'Select Type';
-            if (searchLocation) searchLocation.value = 'Select Location';
-        }
+    function loadFeaturedProperties() {
+      if (!featuredContainer) return;
+      db.collection('listings')
+        .orderBy('createdAt', 'desc')
+        .limit(6)
+        .get()
+        .then((snapshot) => {
+          const properties = snapshot.docs.map(normalizeListing);
+          houselisting = properties;
+          renderFeaturedProperties(properties);
+        })
+        .catch((error) => {
+          console.error('Error loading featured properties:', error);
+          featuredContainer.innerHTML = '<p style="color:red; padding: 30px 0;">Unable to load featured properties at this time.</p>';
+        });
     }
 
-    // Perform Search
     function performSearch() {
         const query = textValue(searchInput?.value);
         const type = searchType?.value || '';
         const location = searchLocation?.value || '';
+        const priceRange = searchPrice?.value || '';
+        const featuresection=document.querySelector('.all-features-properties')
 
         const filtered = houselisting.filter(house => {
-            const matchesQuery = !query || 
-                textValue(house.venue).includes(query) ||
-                textValue(house.description || '').includes(query) ||
-                textValue(house.location).includes(query);
+            const title = textValue(house.title);
+            const description = textValue(house.description || '');
+            const locationArea = textValue(house.locationArea || '');
+            const state = textValue(house.state || '');
+            const serviceTypeValue = textValue(house.servicetype || '');
+            const priceValue = Number(house.priceValue || 0);
 
-            const matchesType = !type || 
-                type === 'Select Type' || 
-                textValue(house.servicetype) === type.toLowerCase();
+            const matchesQuery = !query ||
+                title.includes(query) ||
+                description.includes(query) ||
+                locationArea.includes(query) ||
+                state.includes(query) ||
+                serviceTypeValue.includes(query);
 
-            const matchesLocation = !location || 
-                location === 'Select Location' || 
-                textValue(house.location).includes(location.toLowerCase());
+            const matchesType = !type ||
+                type === 'Select Type' ||
+                serviceTypeValue === type.toLowerCase();
 
-            return matchesQuery && matchesType && matchesLocation;
+            const matchesLocation = !location ||
+                location === 'Select Location' ||
+                locationArea.includes(location.toLowerCase()) ||
+                state.includes(location.toLowerCase());
+
+            const matchesPrice = !priceRange ||
+                priceRange === 'Select Price Range' ||
+                (() => {
+                    const { min, max } = parsePriceRange(priceRange);
+                    return priceValue >= min && priceValue <= max;
+                })();
+
+                featuresection.scrollIntoView({behavior:"smooth"})
+
+
+            return matchesQuery && matchesType && matchesLocation && matchesPrice;
         });
 
-        currentProperties = filtered;
-        displaySearchResults(filtered);
+        renderFeaturedProperties(filtered);
     }
 
-    // Event Listeners
     searchBtn?.addEventListener('click', performSearch);
-
     searchInput?.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             e.preventDefault();
             performSearch();
         }
     });
+    searchType?.addEventListener('change', performSearch);
+    searchLocation?.addEventListener('change', performSearch);
+    searchPrice?.addEventListener('change', performSearch);
 
-    // Book Now Handler
     document.addEventListener('click', (e) => {
         const btn = e.target.closest('.book-now-btn');
         if (!btn) return;
 
-        const index = Number(btn.dataset.index);
-        const property = currentProperties[index];
-        if (property) {
-            localStorage.setItem('selectedHouse', JSON.stringify(property));
-            window.location.href = 'detailpage.html';
+        const propertyId = btn.dataset.id;
+        if (propertyId) {
+            window.location.href = `./HOMELINK-HTML/detailpage.html?id=${encodeURIComponent(propertyId)}`;
         }
     });
 
-    // Initialize
     function init() {
-        saveOriginalContent();
+        loadFeaturedProperties();
     }
 
     init();
